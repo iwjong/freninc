@@ -2444,8 +2444,10 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
   transform: translate(-50%, -50%);
 }
 .reference-arrow-cursor img { width: 24px; height: auto; }
-.reference-arrow-cursor.is-pressed { filter: invert(1); }
+.reference-arrow-cursor.is-pressed:not([data-blocked]) { filter: invert(1); }
 .reference-arrow-cursor[data-direction="prev"] img { transform: rotate(180deg); }
+.reference-arrow-cursor[data-blocked] img { display: none; }
+.reference-arrow-cursor[data-blocked]::after { content: ""; width: 4px; height: 24px; border-radius: 2px; background: #a0a0a0; }
 .nav-button:focus-visible { outline-offset: -6px; }
 .reference-details { overflow: hidden; }
 .swiper { --swiper-wrapper-transition-timing-function: cubic-bezier(.22, 1, .36, 1); }

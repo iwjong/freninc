@@ -19,11 +19,21 @@ export default function SitePage({ html }) {
     });
     const carousels = [];
     const mouseNavigation = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const galleryDirection = (event, element) => {
+    const cardGalleries = ".about-team, .about-capabilities, .about-process, .focus-block";
+    const clickGalleries = `${cardGalleries}, .purpose-block`;
+    const galleryDirection = (event, element, target = event.target) => {
+      const button = target.closest(".nav-button");
+      if (button) return button.classList.contains("prev") ? "prev" : "next";
+      if (!element.closest(clickGalleries)) return null;
       if (!mouseNavigation.matches || event.pointerType === "touch") return null;
-      if (event.target.closest("a, button, summary, input, textarea, select")) return null;
+      if (target.closest("a, button, summary, input, textarea, select")) return null;
       const bounds = element.getBoundingClientRect();
       return event.clientX < bounds.left + bounds.width / 2 ? "prev" : "next";
+    };
+    const canNavigate = (swiper, direction) => {
+      if (!swiper?.initialized || !swiper.enabled || swiper.isLocked) return false;
+      if (direction === "prev" ? !swiper.allowSlidePrev : !swiper.allowSlideNext) return false;
+      return swiper.params.loop || swiper.params.rewind || !(direction === "prev" ? swiper.isBeginning : swiper.isEnd);
     };
     let swiperModules;
     const initCarousel = async (element) => {
@@ -32,7 +42,7 @@ export default function SitePage({ html }) {
       if (controller.signal.aborted) return;
       const hero = element.closest(".carousel-block");
       const purpose = element.closest(".purpose-block");
-      const cardGallery = element.closest(".about-team, .about-capabilities, .about-process, .focus-block");
+      const cardGallery = element.closest(cardGalleries);
       const slideCount = element.querySelectorAll(".swiper-slide").length;
       const initialSlide = hero ? Math.floor(Math.random() * slideCount) : 0;
       if (hero) {
@@ -58,12 +68,12 @@ export default function SitePage({ html }) {
       element.setAttribute("aria-label", hero ? "Featured work" : purpose ? "Our purpose" : cardGallery ? element.getAttribute("aria-label") : `${element.closest(".project-item").querySelector(".brand").textContent} gallery`);
       listen(element, "click", (event) => {
         if (!swiper.allowClick) return;
-        const button = event.target.closest(".nav-button");
-        const direction = button ? (button.classList.contains("prev") ? "prev" : "next") : cardGallery || purpose ? galleryDirection(event, element) : null;
-        if (!direction || window.getSelection()?.toString()) return;
-        if (!button && (swiper.isLocked || (direction === "prev" ? swiper.isBeginning : swiper.isEnd))) return;
+        const direction = galleryDirection(event, element);
+        if (!direction || !canNavigate(swiper, direction) || window.getSelection()?.toString()) return;
         direction === "prev" ? swiper.slidePrev() : swiper.slideNext();
       });
+      swiper.on("toEdge fromEdge lock unlock resize update enable disable", refreshCursor);
+      refreshCursor(swiper);
       listen(element, "focusin", () => swiper.autoplay?.stop());
       listen(element, "focusout", () => {
         if (hero && !reducedMotion && !document.hidden && !element.contains(document.activeElement)) swiper.autoplay.start();
@@ -151,30 +161,40 @@ export default function SitePage({ html }) {
     cursorArrow.alt = "";
     cursor.append(cursorArrow);
     page.append(cursor);
+    let cursorGallery;
+    let cursorEvent;
     const hideCursor = () => {
       cursor.style.display = "none";
       cursor.classList.remove("is-pressed");
-      page.querySelectorAll("[data-navigation-direction]").forEach((element) => delete element.dataset.navigationDirection);
+      if (cursorGallery) delete cursorGallery.dataset.navigationDirection;
+      cursorGallery = cursorEvent = null;
     };
-    const updateCursor = (event) => {
-      hideCursor();
-      if (!mouseNavigation.matches || event.pointerType !== "mouse") return;
-      const arrow = event.target.closest(".nav-button");
-      const gallery = event.target.closest(".about-team .swiper, .about-capabilities .swiper, .about-process .swiper, .purpose-block .swiper, .focus-block .swiper");
-      const direction = arrow ? (arrow.classList.contains("prev") ? "prev" : "next") : gallery ? galleryDirection(event, gallery) : null;
-      if (!direction) return;
-      if (gallery) gallery.dataset.navigationDirection = direction;
+    const updateCursor = (event, target = event.target) => {
+      if (!mouseNavigation.matches || event.pointerType !== "mouse") return hideCursor();
+      const gallery = target?.closest(".swiper");
+      const direction = gallery && galleryDirection(event, gallery, target);
+      if (!direction) return hideCursor();
+      if (cursorGallery && cursorGallery !== gallery) delete cursorGallery.dataset.navigationDirection;
+      cursorGallery = gallery;
+      cursorEvent = event;
+      gallery.dataset.navigationDirection = direction;
       cursor.style.display = "grid";
       cursor.style.left = `${event.clientX}px`;
       cursor.style.top = `${event.clientY}px`;
       cursor.dataset.direction = direction;
+      cursor.toggleAttribute("data-blocked", !canNavigate(gallery.swiper, direction));
       cursor.classList.toggle("is-pressed", Boolean(event.buttons & 1));
     };
+    function refreshCursor(swiper) {
+      if (cursorGallery !== swiper.el) return;
+      const { clientX, clientY } = cursorEvent;
+      updateCursor(cursorEvent, document.elementFromPoint(clientX, clientY));
+    }
     listen(page, "pointerover", updateCursor);
     listen(page, "pointermove", updateCursor);
     listen(page, "pointerleave", hideCursor);
     listen(page, "pointerdown", updateCursor);
-    listen(window, "pointerup", () => cursor.classList.remove("is-pressed"));
+    listen(window, "pointerup", (event) => { if (cursorGallery) updateCursor(event); });
     listen(window, "pointercancel", hideCursor);
     listen(window, "blur", hideCursor);
     listen(window, "scroll", hideCursor);
@@ -209,6 +229,7 @@ export default function SitePage({ html }) {
     page.dataset.ready = "true";
     return () => {
       controller.abort();
+      hideCursor();
       carouselObserver.disconnect();
       observer.disconnect();
       videos.forEach((video) => video.pause());
