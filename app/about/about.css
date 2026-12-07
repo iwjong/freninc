@@ -21,13 +21,13 @@
 .about-page section { padding-bottom: var(--fren-section-space); }
 .about-page .about-hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 5vw; align-items: center; padding-top: 36px; }
 .about-hero-copy h1 { max-width: 27ch; font-size: var(--about-display); line-height: var(--fren-heading-leading); letter-spacing: normal; }
-.about-hero-copy > p { max-width: 43ch; margin-top: 32px; color: var(--about-muted); line-height: 1.55; }
+.about-hero-copy > p { max-width: 43ch; margin-top: 32px; line-height: 1.55; }
 .about-hero-copy .cta-link { margin-top: 32px; }
 .about-hero-media img { display: block; width: 100%; height: clamp(480px, 40vw, 640px); object-fit: cover; object-position: 50% 72%; }
 .about-hero-media figcaption { font-style: italic; display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: var(--about-muted); font-size: var(--fren-label); line-height: 1.4; }
 .about-page .about-section-heading { margin-bottom: 32px; }
 .about-page .about-section-heading h2 { font-size: var(--about-heading); line-height: var(--fren-heading-leading); letter-spacing: normal; }
-.about-page .about-section-heading > p { max-width: 60ch; margin-top: 24px; line-height: 1.55; color: var(--about-muted); }
+.about-page .about-section-heading > p { max-width: 60ch; margin-top: 24px; line-height: 1.55; }
 .about-page .cta-link, .about-page button, .about-page summary { -webkit-tap-highlight-color: transparent; }
 .about-page .cta-link { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .about-page :is(a, button, summary):focus-visible { outline: 2px solid var(--color-text); outline-offset: 5px; }
@@ -37,8 +37,8 @@
 .about-toggle::-webkit-details-marker { display: none; }
 .about-page .about-toggle h3 { font: inherit; }
 .about-bio[open] > .about-toggle { background-color: var(--color-accent); color: var(--color-ink); border-color: var(--color-accent); }
-.about-page .about-bio > p { max-width: 43ch; margin-top: 18px; margin-left:3px; color: var(--about-muted); line-height: 1.6; }
-.about-page .about-bio > .about-person-role { color: var(--color-text); font-size: var(--fren-label); font-weight: var(--weight-semibold); line-height: 1.4; }
+.about-page .about-bio > p { max-width: 43ch; margin-top: 18px; margin-left:3px; line-height: 1.6; }
+.about-page .about-bio > .about-person-role { font-size: var(--fren-label); font-weight: var(--weight-semibold); line-height: 1.4; }
 .about-page .about-person-role + p { margin-top: 18px; }
 .about-page .swiper { overflow: clip; padding: 8px; margin: -8px; }
 .about-team .swiper-slide { width: calc((100% - 72px) / 4); height: auto; }
@@ -56,11 +56,13 @@
 .about-service-cover figure { height: 100%; }
 .about-service-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; }
 .about-service-cover figcaption { position: absolute; inset: auto 0 0; padding: 24px 32px; color: var(--color-text); font-size: var(--fren-body); line-height: 1.5; }
-.about-service-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 2.5vw, 40px); background: var(--about-paper); color: var(--about-ground); }
+.about-service-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 2.5vw, 40px); background: #9e9e9e; color: #262626; }
 .about-service-card h3 { max-width: 16ch; font-size: var(--about-title); line-height: var(--fren-heading-leading); letter-spacing: normal; }
-.about-service-card .about-service-description { max-width: 45ch; margin-top: auto; padding-top: 16px; font-size: var(--fren-body); line-height: 1.5; color: var(--about-ground); }
-.about-service-card .capability-tags { margin-top: 16px; }
-.about-service-card .capability-tags > li { background: var(--color-background); color: var(--about-paper); }
+.about-service-card .about-service-description { max-width: 45ch; margin-top: auto; padding-top: 16px; font-size: var(--fren-body); line-height: 1.5; color: #363636; }
+.about-service-card .capability-tags {
+  margin-top: 16px;
+  color: #fff;
+}
 .about-page .swiper[data-navigation-direction] { cursor: none; }
 .about-page .about-values-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .about-values-panel > h2 { font-size: var(--about-heading); letter-spacing: normal; line-height: var(--fren-heading-leading); }
@@ -69,13 +71,13 @@
 .about-values-grid h3 { margin: 0; font-size: clamp(.875rem, 5.3cqi, var(--about-title)); letter-spacing: normal; line-height: var(--fren-heading-leading); }
 .about-value-mark { position: relative; top: .355em; color: #707070; font-size: 2.025em; font-weight: var(--weight-regular); line-height: 0; }
 .about-value-phrase { font-weight: var(--weight-regular); }
-.about-values-grid li > p { max-width: 48ch; margin-top: 16px; color: var(--about-muted); font-size: var(--fren-body); line-height: 1.6; }
+.about-values-grid li > p { max-width: 48ch; margin-top: 16px; font-size: var(--fren-body); line-height: 1.6; }
 .about-process-card { position: relative; display: flex; overflow: clip; background: var(--about-ground); }
 .about-process-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
-.about-process-overlay { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(16px, 2.5vw, 40px); color: #fff; }
-.about-process-overlay .about-number { font-size: var(--fren-title); font-weight: var(--weight-regular); line-height: 1; font-variant-numeric: tabular-nums; }
-.about-process-overlay h3 { max-width: 18ch; font-size: var(--about-title); line-height: var(--fren-heading-leading); letter-spacing: normal; }
-.about-process-overlay p { max-width: 35ch; margin-top: 16px; font-size: var(--fren-body); line-height: 1.5; }
+.about-process-overlay { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(16px, 2.5vw, 40px); color: #fff; background: linear-gradient(to bottom, rgb(0 0 0 / .32) 35%, rgb(0 0 0 / .42)); }
+.about-process-overlay .about-number { font-family: var(--font-heading); font-size: clamp(1.375rem, 2.25vw, 1.6875rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.about-process-overlay h3 { max-width: 18ch; font-size: clamp(1.25rem, 1.8vw, 1.375rem); line-height: 1.25; letter-spacing: normal; }
+.about-process-overlay p { color: var(--color-body-on-photo); max-width: 35ch; margin-top: 16px; font-size: var(--fren-body); line-height: 1.5; }
 @media (max-width: 1279px) {
   .about-team .swiper-slide { width: calc((100% - 48px) / 3); }
   .about-page .about-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -106,6 +108,7 @@
   .about-service-card { padding: 6px 8px; }
   .about-service-card .capability-tags { margin-top: 4px; row-gap: 2px; }
   .about-service-card .about-service-description { padding-top: 4px; font-size: .8125rem; line-height: 1.2; text-wrap: wrap; }
+  .about-process-card { min-height: 14.5rem; }
   .about-process-overlay { gap: 12px; }
   .about-process-overlay p { font-size: var(--fren-label); line-height: 1.35; }
 }

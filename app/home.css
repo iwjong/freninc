@@ -29,7 +29,6 @@
   line-height: 1.55;
   letter-spacing: normal;
   text-wrap: pretty;
-  color: var(--color-text-secondary);
 }
 .home-page :is(.category-list-desc, .purpose-copy p) {
   font-size: var(--fren-body);
@@ -67,7 +66,7 @@
   object-fit: cover;
 }
 .home-page :is(.focus-card > img, .focus-civic-media) {
-  opacity: .42;
+  opacity: .38;
 }
 .home-page .focus-civic-media {
   --civic-scale: 1.16;
@@ -121,11 +120,7 @@
   max-width: 20rem;
 }
 .home-page .focus-copy h3 { font-size: clamp(1.25rem, 1.8vw, 1.625rem); line-height: 1.15; text-wrap: wrap; }
-.home-page .focus-copy p { margin-top: auto; line-height: 1.45; text-wrap: pretty; }
-.home-page .focus-copy .capability-tags > li {
-  background: #fff;
-  color: #000;
-}
+.home-page .focus-copy p { color: var(--color-body-on-photo); margin-top: auto; line-height: 1.45; text-wrap: pretty; }
 @media (max-width: 639px) {
   .focus-gallery .focus-card { width: min(100%, 28rem); }
   .home-page .focus-copy {

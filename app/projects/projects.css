@@ -30,7 +30,6 @@
   font-size: var(--fren-body);
   line-height: 1.55;
   letter-spacing: normal;
-  color: var(--color-text-secondary);
 }
 .projects-page .project-list { gap: var(--fren-section-space); }
 .projects-page .project-heading { gap: 24px; margin-bottom: 24px; align-items: start; }
@@ -45,7 +44,7 @@
   margin: 12px 0 0;
   font-size: var(--fren-body);
   line-height: 1.5;
-  color: var(--color-text-secondary);
+  color: var(--color-body);
 }
 .projects-page :is(.cta-small, .cta-large) {
   min-height: 44px;
