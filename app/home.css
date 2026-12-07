@@ -3,7 +3,6 @@
 .home-page > section { padding-bottom: var(--fren-section-space); }
 .home-page :is(h1, h2, h3, .caption) {
   min-width: 0;
-  font-weight: var(--weight-medium);
   overflow-wrap: break-word;
   text-wrap: balance;
 }
@@ -12,11 +11,13 @@
   line-height: var(--fren-heading-leading);
   letter-spacing: normal;
 }
-.home-page .home-statement { font-size: var(--fren-statement); font-weight: 700; }
+.home-page .home-statement { font-size: var(--fren-statement); }
 .home-page .home-intro .text-container { width: 92%; max-width: 52rem; }
-@media (min-width: 640px) {
-  .home-page .home-statement > span { display: block; }
+@media (max-width: 639px) {
+  .home-page .home-statement { font-size: clamp(1.25rem, 6.9vw, var(--fren-statement)); }
+  .home-statement br { display: none; }
 }
+.home-page .carousel-block .caption { font-weight: var(--weight-medium); }
 .home-page h3,
 .home-page .carousel-block .caption {
   font-size: var(--fren-title);

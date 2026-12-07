@@ -89,7 +89,7 @@ export const projects: Project[] = [
     client: "Memorial Health Dwaine & Cynthia Willett Children's Hospital of Savannah, HCA Healthcare",
     service: "Experience design, outdoor play space, interactive media",
     year: "2021",
-    media: numbered("hca-healing-garden", 15),
+    media: numbered("hca-healing-garden", 14),
   },
   {
     id: "sfch-picu-pacu-family",

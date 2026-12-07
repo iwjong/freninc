@@ -3,7 +3,6 @@
 .projects-page :is(h1, h2, h3) {
   min-width: 0;
   margin: 0;
-  font-weight: var(--weight-medium);
   overflow-wrap: break-word;
   text-wrap: balance;
 }
@@ -20,7 +19,6 @@
 .projects-intro h1 {
   max-width: 28ch;
   font-size: var(--fren-display);
-  font-weight: var(--weight-light);
   line-height: var(--fren-heading-leading);
   letter-spacing: normal;
 }

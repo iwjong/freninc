@@ -17,8 +17,8 @@
   --color-error: #e0e0e0;
   --color-caption-scrim: rgb(0 0 0 / .75);
   --color-transparent: transparent;
-  --font-sans: "Soehne", sans-serif;
-  --weight-light: 300;
+  --font-sans: "Franklin Gothic", sans-serif;
+  --font-heading: "Circular Std", var(--font-sans);
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -2523,7 +2523,7 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
 
 .legal-page { max-width: 1200px; margin-inline: auto; padding-top: clamp(32px, 4vw, 64px); padding-bottom: 96px; }
 .legal-heading { margin-bottom: clamp(48px, 5vw, 72px); padding-bottom: 32px; border-bottom: 1px solid var(--color-divider); }
-.legal-heading h1 { font-size: var(--fren-display); font-weight: var(--weight-light); line-height: var(--fren-heading-leading); letter-spacing: normal; text-wrap: balance; }
+.legal-heading h1 { font-size: var(--fren-display); line-height: var(--fren-heading-leading); letter-spacing: normal; text-wrap: balance; }
 .legal-intro { max-width: 60ch; margin-top: 24px; color: var(--color-text-secondary); font-size: var(--fren-body); line-height: 1.6; text-wrap: pretty; }
 .legal-date { margin-top: 24px; color: var(--color-text-secondary); font-size: 14px; line-height: 1.5; }
 .legal-layout { display: grid; gap: 48px; }
@@ -2541,7 +2541,7 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
 .legal-content { min-width: 0; max-width: 68ch; color: var(--color-text-secondary); font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
 .legal-content section { padding: 0; margin-bottom: 56px; scroll-margin-top: 24px; }
 .legal-content section:last-child { margin-bottom: 0; }
-.legal-content h2 { margin-bottom: 20px; color: var(--color-text); font-size: var(--fren-title); font-weight: var(--weight-medium); line-height: 1.3; letter-spacing: normal; text-wrap: balance; }
+.legal-content h2 { margin-bottom: 20px; color: var(--color-text); font-size: var(--fren-title); line-height: 1.3; letter-spacing: normal; text-wrap: balance; }
 .legal-section-number { margin-right: 8px; color: var(--color-text-secondary); font-size: 14px; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .legal-content p { text-wrap: pretty; }
 .legal-content p + p, .legal-content ul + p { margin-top: 16px; }
@@ -2664,10 +2664,14 @@ footer a[href]:hover { color: var(--color-accent); text-decoration: underline; t
 footer :focus-visible { outline-color: var(--color-text); }
 .cookie-bar a:hover { color: var(--color-ink); }
 
-/* Compact shared hierarchy; the page styles retain their existing compositions. */
+/* Shared type roles; page styles set the scale and measure. */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .inquiry-section legend {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
 body { font-weight: var(--weight-regular); font-size: var(--fren-body); }
-.h1, .wysiwyg h1 { font-size: var(--fren-heading); font-weight: var(--weight-medium); line-height: var(--fren-heading-leading); letter-spacing: normal; }
-.h2, .wysiwyg h2 { font-size: var(--fren-title); font-weight: var(--weight-medium); line-height: var(--fren-heading-leading); letter-spacing: normal; }
+.h1, .wysiwyg h1 { font-size: var(--fren-heading); line-height: var(--fren-heading-leading); letter-spacing: normal; }
+.h2, .wysiwyg h2 { font-size: var(--fren-title); line-height: var(--fren-heading-leading); letter-spacing: normal; }
 .site-header .nav-links { font-size: var(--fren-label); font-weight: var(--weight-medium); }
 .site-header .menu-links { font-size: var(--fren-heading); font-weight: var(--weight-medium); line-height: var(--fren-heading-leading); }
 
@@ -2699,7 +2703,10 @@ b, strong, .font-bold { font-weight: var(--weight-semibold); }
   letter-spacing: normal;
   min-height: 44px;
 }
-.text-block h1.h1 { font-size: var(--fren-display); font-weight: var(--weight-light); }
+@media (max-width: 639px) {
+  .title-phrase { display: inline-block; max-width: 100%; }
+}
+.text-block h1.h1 { font-size: var(--fren-display); }
 
 .project-start-panel {
   display: flex;
@@ -2712,7 +2719,6 @@ b, strong, .font-bold { font-weight: var(--weight-semibold); }
 }
 .project-start-copy h2 {
   font-size: var(--fren-heading);
-  font-weight: var(--weight-medium);
   line-height: var(--fren-heading-leading);
   letter-spacing: normal;
 }
