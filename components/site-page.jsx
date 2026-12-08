@@ -95,7 +95,6 @@ export default function SitePage({ html }) {
       listen(button, "click", () => {
         const opening = button.getAttribute("aria-expanded") !== "true";
         animation?.cancel();
-        button.textContent = opening ? "Close" : "Information";
         button.setAttribute("aria-expanded", String(opening));
         details.hidden = false;
         if (reducedMotion) details.hidden = !opening;

@@ -32,9 +32,9 @@
 .inquiry-wide { grid-column: 1 / -1; }
 .inquiry-planning { margin-top: 24px; }
 .inquiry-field { min-width: 0; }
-.inquiry-field label { display: block; font-weight: var(--weight-semibold); margin-bottom: 10px; font-size: var(--fren-label); line-height: 1.5; }
+.inquiry-field label { display: block; margin-bottom: 10px; font-size: var(--fren-label); line-height: 1.5; }
 .inquiry-field label span { color: var(--color-text-secondary); }
-.inquiry-field input, .inquiry-field textarea { display: block; width: 100%; min-width: 0; min-height: 50px; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: var(--fren-body); line-height: 1.5; }
+.inquiry-field input, .inquiry-field textarea { display: block; width: 100%; min-width: 0; min-height: 50px; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font-size: var(--fren-body); line-height: 1.5; }
 .inquiry-field textarea { resize: vertical; min-height: 176px; }
 .inquiry-field input::placeholder { color: var(--color-text-secondary); }
 .contact-page :is(a, button, input, textarea):focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; }

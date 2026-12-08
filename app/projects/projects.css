@@ -33,6 +33,14 @@
 }
 .projects-page .project-list { gap: var(--fren-section-space); }
 .projects-page .project-heading { gap: 24px; margin-bottom: 24px; align-items: start; }
+.projects-page .project-heading button {
+  position: relative;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+.project-heading button[aria-expanded="true"] .project-toggle-vertical { display: none; }
 .projects-page .project-title { max-width: 52rem; }
 .projects-page .project-title :is(h2, h3) {
   font-size: var(--fren-title);
@@ -95,11 +103,14 @@
   .projects-page .project-details { grid-template-columns: minmax(0, 1fr); }
   .projects-page .projects-intro { padding-top: 24px; }
   .projects-intro-copy { padding-bottom: 0; }
-  .projects-page .project-heading { flex-direction: column; gap: 20px; }
-  .projects-page .project-heading button { align-self: flex-start; }
+  .projects-page .project-heading { gap: 12px; }
 }
 @media (max-width: 639px) {
-  .project-heading button.cta-small {
-    padding-block: calc(var(--cta-padding-y) + 2.25px) calc(var(--cta-padding-y) - 2.25px);
+  .projects-page .project-theme,
+  :is(#fren-park, #telfair-childrens-art-museum, #telfair-impressionism) .project-description p { text-wrap: balance; }
+  :is(#telfair-childrens-art-museum, #quiet-grove) .media-image {
+    /* Fit the widest image while leaving a glimpse of the next slide. */
+    height: min(51.2820512821vw, (100vw - 2 * 4.1025641026vw - var(--fren-mobile-card-peek)) / var(--gallery-widest-ratio));
+    width: auto;
   }
 }

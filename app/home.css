@@ -17,7 +17,14 @@
   .home-page .home-statement { font-size: clamp(1.25rem, 6.9vw, var(--fren-statement)); }
   .home-statement br { display: none; }
 }
-.home-page .carousel-block .caption { font-weight: var(--weight-medium); }
+.home-page .carousel-block .caption {
+  font-family: var(--font-circular);
+  font-weight: var(--weight-regular);
+}
+.home-page .carousel-block .caption > span {
+  display: inline-block;
+  max-width: 100%;
+}
 .home-page h3,
 .home-page .carousel-block .caption {
   font-size: var(--fren-title);
@@ -122,17 +129,17 @@
 .home-page .focus-copy h3 { font-size: clamp(1.25rem, 1.8vw, 1.625rem); line-height: 1.15; text-wrap: wrap; }
 .home-page .focus-copy p { color: var(--color-body-on-photo); margin-top: auto; line-height: 1.45; text-wrap: pretty; }
 @media (max-width: 639px) {
-  .focus-gallery .focus-card { width: min(100%, 28rem); }
+  .focus-gallery .focus-card { width: min(100%, 28rem); align-self: stretch; flex-direction: column; }
   .home-page .focus-copy {
-    gap: 6px;
+    flex: 1;
+    gap: 12px;
     padding: 10px 12px;
   }
   .home-page .focus-copy h3 { font-size: var(--fren-title); }
   .home-page .focus-copy p { font-size: var(--fren-label); line-height: 1.35; }
 }
 @media (max-width: 359px) {
-  .focus-gallery .focus-card { flex-direction: column; }
-  .home-page .focus-copy { flex: 1; gap: 4px; padding: 8px; }
+  .home-page .focus-copy { padding: 8px; }
   .home-page .focus-copy p { line-height: 1.3; }
 }
 .home-page .partner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -149,7 +156,14 @@
   letter-spacing: normal;
 }
 .home-page .carousel-block :is(.carousel-image, .carousel-image img) { position: absolute; inset: 0; width: 100%; height: 100%; }
-.carousel-block .carousel .content { z-index: 2; pointer-events: none; }
+.carousel-block .carousel .content {
+  z-index: 2;
+  pointer-events: none;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 24px);
+}
 .carousel-block .hero-detail {
   pointer-events: auto;
   align-self: flex-end;
@@ -157,8 +171,35 @@
   color: #fff;
   border-color: currentColor;
 }
-@media (min-width: 1280px) {
-  .carousel-block .carousel .content { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
+@media (max-width: 639px) {
+  .carousel-block .carousel .content {
+    inset: 0;
+    display: grid;
+    grid-template: 1fr / 1fr;
+    padding: 4.1025641026vw;
+  }
+  .home-page .carousel-block .caption {
+    grid-area: 1 / 1;
+    place-self: center;
+    max-width: 30ch;
+    text-align: center;
+    font-size: clamp(1.1875rem, 5.9vw, 2rem);
+    line-height: 1.16;
+  }
+  .home-page .carousel-block .hero-detail {
+    grid-area: 1 / 1;
+    place-self: end stretch;
+    position: relative;
+    inset: auto;
+    min-height: 36px;
+    padding: 7px 10px 5px;
+    white-space: nowrap;
+  }
+  .carousel-block .hero-detail::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
 }
 .home-page .carousel-image::after {
   content: "";
@@ -166,6 +207,12 @@
   inset: 35% 0 0;
   pointer-events: none;
   background: linear-gradient(to top, var(--color-caption-scrim), var(--color-caption-scrim) 38%, var(--color-transparent));
+}
+@media (max-width: 639px) {
+  .home-page .carousel-image::after {
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, rgb(0 0 0 / .55) 40% 60%, var(--color-caption-scrim));
+  }
 }
 .home-page .purpose-block .swiper { overflow: clip; }
 .home-page .purpose-block .swiper-slide { width: 86%; height: auto; }
