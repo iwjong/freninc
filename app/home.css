@@ -149,6 +149,17 @@
   letter-spacing: normal;
 }
 .home-page .carousel-block :is(.carousel-image, .carousel-image img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carousel-block .carousel .content { z-index: 2; pointer-events: none; }
+.carousel-block .hero-detail {
+  pointer-events: auto;
+  align-self: flex-end;
+  flex-shrink: 0;
+  color: #fff;
+  border-color: currentColor;
+}
+@media (min-width: 1280px) {
+  .carousel-block .carousel .content { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
+}
 .home-page .carousel-image::after {
   content: "";
   position: absolute;

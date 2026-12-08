@@ -1,6 +1,10 @@
 /* Hallmark · typography polish · genre: editorial · built: the project · redesign: polish */
 /* Critique: use a fixed editorial scale with light headlines, book text and restrained medium accents. */
 :root {
+  --brand-yellow: #fff6a8;
+  --brand-olive: #79725a;
+  --brand-navy: #0c2939;
+  --brand-cool-gray: #d9dee1;
   --color-background: #0c0c0c;
   --color-surface: #181818;
   --color-surface-raised: #303030;
@@ -13,7 +17,7 @@
   --color-paper: #f2f2f2;
   --color-ink: #0c0c0c;
   --color-ink-secondary: #505050;
-  --color-accent: #fff6a8;
+  --color-accent: var(--brand-yellow);
   --color-footer: #242424;
   --color-border: #808080;
   --color-divider: #3a3a3a;
@@ -21,7 +25,8 @@
   --color-caption-scrim: rgb(0 0 0 / .75);
   --color-transparent: transparent;
   --font-sans: "Franklin Gothic", sans-serif;
-  --font-heading: "Circular Std", var(--font-sans);
+  --font-circular: "Circular Std", var(--font-sans);
+  --font-heading: var(--font-circular);
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -367,7 +372,7 @@ body{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  /* Center the visible strokes of Franklin Gothic within the control. */
+  /* Optically center the Circular Book label within the control. */
   padding-block:calc(var(--cta-padding-y) + 1px) max(0px, calc(var(--cta-padding-y) - 1px));
   white-space:nowrap;
   border-width:1px;
@@ -2431,12 +2436,15 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
   width: 56px; height: 56px; border-radius: 50%;
   place-items: center; background: #fff;
   transform: translate(-50%, -50%);
+  transition: transform 700ms ease-out, filter 120ms ease-out;
 }
-.reference-arrow-cursor img { width: 24px; height: auto; }
-.reference-arrow-cursor.is-pressed:not([data-blocked]) { filter: invert(1); }
+.reference-arrow-cursor img { width: 24px; height: auto; transition: opacity 700ms ease-out; }
+.reference-arrow-cursor.is-pressed { filter: invert(1); }
 .reference-arrow-cursor[data-direction="prev"] img { transform: rotate(180deg); }
-.reference-arrow-cursor[data-blocked] img { display: none; }
-.reference-arrow-cursor[data-blocked]::after { content: ""; width: 4px; height: 24px; border-radius: 2px; background: #a0a0a0; }
+.reference-arrow-cursor[data-blocked] {
+  transform: translate(-50%, -50%) scale(calc(32 / 56));
+}
+.reference-arrow-cursor[data-blocked] img { opacity: 0; }
 .nav-button:focus-visible { outline-offset: -6px; }
 .reference-details { overflow: hidden; }
 .swiper { --swiper-wrapper-transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
@@ -2487,7 +2495,7 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
   .capability-tags { gap: 3px; }
   .capability-tags > li { padding: 1px 3px 0; }
 }
-.purpose-block .thumbnail { background-color: #1d1d1d; }
+.purpose-block .thumbnail { background-color: var(--color-surface); }
 .purpose-gif { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12%; object-fit: contain; }
 .purpose-gif[src$="purpose-01.gif"] { padding: 10%; }
 .purpose-gif[src$="purpose-03.gif"] { padding: 5%; }
@@ -2683,9 +2691,12 @@ b, strong, .font-bold { font-weight: var(--weight-semibold); }
 .site-menu-actions .cta-small { display: flex; align-items: center; justify-content: center; min-height: 44px; }
 .text-block-text { font-size: var(--fren-heading); line-height: var(--fren-heading-leading); letter-spacing: normal; }
 .h1, .h2, .wysiwyg h1, .wysiwyg h2, .legal-heading h1 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+:is(a[href], button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], .cta-small, .cta-large, .inquiry-options label) {
+  font-family: var(--font-circular);
+  font-weight: var(--weight-regular);
+}
 .cta-small, .cta-large {
   font-size: var(--fren-label);
-  font-weight: var(--weight-regular);
   line-height: 1.5;
   letter-spacing: normal;
   min-height: 44px;

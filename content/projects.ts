@@ -1,11 +1,12 @@
-export type ProjectMedia = string | { src: string; width: number; height: number; alt?: string };
+export type ProjectMedia = string | { src: string; width: number; height: number; alt?: string; caption?: string };
 
 export type Project = {
   id: string;
   title: string;
   theme?: string;
   summary: string;
-  client: string;
+  client?: string;
+  illustration?: string;
   service: string;
   year?: string;
   note?: string;
@@ -110,6 +111,27 @@ export const projects: Project[] = [
     service: "Experience design, interactive media, sensor-based play, rehabilitation integration",
     year: "2019-2020",
     media: numbered("uva-therapeutic-playroom", 16),
+  },
+  {
+    id: "quiet-grove",
+    title: "Quiet Grove: Concept Art for a Digital Media Museum",
+    theme: "An illustrated walk from grove to shore",
+    summary: "FREN's in-house illustrator imagined a digital museum as a walk through a misty grove, past a lily pond and into a flowering garden. Soft colors and fine grain give the landscape its quiet atmosphere. The trees, water and distant mountains sit on separate layers so they can move independently in projection.",
+    illustration: "FREN Inc.",
+    service: "Concept art, environment design and digital illustration",
+    year: "2019",
+    media: [
+      { src: "/assets/projects/quiet-grove/gallery-01.png", width: 1672, height: 941, alt: "Museum concept rendering with the illustrated pond on a curved screen and the grove projected behind it." },
+      { src: "/assets/projects/quiet-grove/gallery-02.png", width: 1876, height: 838, alt: "Seating facing a panoramic projection of pale trees and sculpted hedges in a dark gallery." },
+      { src: "/assets/projects/quiet-grove/gallery-03.png", width: 1642, height: 958, alt: "Architectural section showing the pond illustration on the lower screen and the grove above it." },
+      { src: "/assets/projects/quiet-grove/gallery-04.png", width: 1642, height: 958, alt: "Gallery elevation showing the illustrated landscape across the length of the projection wall." },
+      { src: "/assets/projects/quiet-grove/gallery-05.jpg", width: 1920, height: 1080, alt: "Yellow and blue flowers on two spiral topiary hedges.", caption: "The Garden. Two sculpted hedges, one in yellow blossoms and one in blue, frame an open lawn that fades into the foggy grove beyond." },
+      { src: "/assets/projects/quiet-grove/gallery-06.jpg", width: 1920, height: 1080, alt: "A stone arch bridge crosses a narrow stream between cream-colored trees." },
+      { src: "/assets/projects/quiet-grove/gallery-07.jpg", width: 1920, height: 1080, alt: "A sandy path winds through pale forked trunks beneath geometric teal canopies." },
+      { src: "/assets/projects/quiet-grove/gallery-08.jpg", width: 1920, height: 1080, alt: "Ochre sculptural trees and clusters of rounded shrubs along a grove path." },
+      { src: "/assets/projects/quiet-grove/gallery-09.jpg", width: 1920, height: 1080, alt: "A yellow duck among tall reeds in the illustrated pond.", caption: "The Pond. A faceted duck glides between reeds, cattails and blooming lilies, framed by layered bands of aqua water." },
+      { src: "/assets/projects/quiet-grove/gallery-10.jpg", width: 1920, height: 1080, alt: "A wooden pier extends from the sandy grove into pale aqua water.", caption: "The Grove and the Shore. Pale trees recede into mist as the forest floor gives way to sand and a shallow lake, with a small wooden pier at the water's edge." },
+    ],
   },
 ];
 
