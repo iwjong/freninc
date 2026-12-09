@@ -19,7 +19,7 @@ export default function SitePage({ html }) {
     });
     const carousels = [];
     const mouseNavigation = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const cardGalleries = ".about-team, .about-capabilities, .about-process, .focus-block";
+    const cardGalleries = ".about-team, .about-school-archive, .about-capabilities, .about-process, .focus-block";
     const clickGalleries = `${cardGalleries}, .purpose-block`;
     const galleryDirection = (event, element, target = event.target) => {
       const button = target.closest(".nav-button");
@@ -88,6 +88,16 @@ export default function SitePage({ html }) {
       }
     }, { rootMargin: "400px" });
     page.querySelectorAll(".swiper").forEach((element) => carouselObserver.observe(element));
+
+    // Service copy can make mobile cards taller than 4:3. Match the photo row
+    // to that rendered height, including after font loading or viewport changes.
+    const schoolGallery = page.querySelector(".about-school-gallery");
+    const serviceCard = page.querySelector(".about-service-card");
+    const schoolCardObserver = schoolGallery && serviceCard ? new ResizeObserver(([entry]) => {
+      schoolGallery.style.setProperty("--about-school-card-height", `${entry.borderBoxSize[0].blockSize}px`);
+      schoolGallery.swiper?.update();
+    }) : null;
+    if (schoolCardObserver) schoolCardObserver.observe(serviceCard, { box: "border-box" });
 
     page.querySelectorAll(".project-heading button").forEach((button) => {
       const details = document.getElementById(button.getAttribute("aria-controls"));
@@ -230,6 +240,7 @@ export default function SitePage({ html }) {
       controller.abort();
       hideCursor();
       carouselObserver.disconnect();
+      schoolCardObserver?.disconnect();
       observer.disconnect();
       videos.forEach((video) => video.pause());
       carousels.forEach((swiper) => swiper.destroy(true, true));

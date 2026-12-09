@@ -4,7 +4,7 @@ import "./about.css";
 
 export const metadata = {
   title: "About the Studio | FREN Inc.",
-  description: "Meet FREN, a Georgia experience design agency working across exhibitions, public spaces and interactive media. Discover the four principles that guide our work.",
+  description: "FREN is a local design agency in Savannah, Georgia. Our team designs exhibitions, wayfinding, public art and interactive media.",
   alternates: { canonical: "/about" },
 };
 
