@@ -9,6 +9,7 @@
   --about-heading: var(--fren-heading);
   --about-title: var(--fren-title);
   --about-body: var(--fren-body);
+  --about-mark-fill: var(--color-paper);
 }
 .about-page { font-size: var(--about-body); }
 .about-page h1, .about-page h2, .about-page h3 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
@@ -63,6 +64,19 @@
 /* Every mark is 36px tall; the Grow row runs wider than the others. Lines match the hairline dividers: 1px in the divider gray, at any size. */
 .about-value-icon * { vector-effect: non-scaling-stroke; }
 .about-value-icon { display: block; width: auto; height: 36px; margin-bottom: var(--gap-media-text); color: var(--color-divider); }
+/* One shape is filled at a time: m1, then m2, then m3, each fading out as the next fades in,
+   followed by a beat of plain outlines. All four marks keep the same rhythm.
+   Nothing moves, only the fill fades, so this also runs under reduced motion: !important outranks
+   the site-wide `animation: none !important` in globals.css. */
+.about-value-icon > * { fill: var(--about-mark-fill); fill-opacity: 0; animation: about-mark-fill 6s ease-in-out infinite !important; animation-delay: calc(var(--step) * 1.5s) !important; }
+.about-value-icon .m1 { --step: 0; }
+.about-value-icon .m2 { --step: 1; }
+.about-value-icon .m3 { --step: 2; }
+/* A shape's turn lasts a quarter of the loop (1.5s); it fades over the first third of each turn. */
+@keyframes about-mark-fill {
+  0%, 33.33%, 100% { fill-opacity: 0; }
+  8.33%, 25% { fill-opacity: 1; }
+}
 .about-values-grid h3 { margin: 0; font-size: clamp(.875rem, 5.3cqi, var(--about-title)); letter-spacing: var(--fren-title-tracking); line-height: var(--fren-heading-leading); }
 .about-value-mark { position: relative; top: .355em; color: #707070; font-size: 2.025em; font-weight: var(--weight-regular); line-height: 0; }
 .about-value-phrase { font-weight: var(--weight-regular); }
