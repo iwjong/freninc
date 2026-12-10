@@ -171,35 +171,36 @@
   color: #fff;
   border-color: currentColor;
 }
+.carousel-block .hero-detail-icon { display: none; }
 @media (max-width: 639px) {
   .carousel-block .carousel .content {
-    inset: 0;
-    display: grid;
-    grid-template: 1fr / 1fr;
+    inset: auto 0 0;
+    align-items: center;
     padding: 4.1025641026vw;
   }
   .home-page .carousel-block .caption {
-    grid-area: 1 / 1;
-    place-self: center;
-    max-width: 30ch;
-    text-align: center;
-    font-size: clamp(1.1875rem, 5.9vw, 2rem);
-    line-height: 1.16;
+    flex: 1;
+    max-width: none;
+    text-align: start;
+    font-size: var(--fren-label);
+    line-height: 1.4;
   }
+  .home-page .carousel-block .caption > span { display: inline; }
   .home-page .carousel-block .hero-detail {
-    grid-area: 1 / 1;
-    place-self: end stretch;
     position: relative;
     inset: auto;
-    min-height: 36px;
-    padding: 7px 10px 5px;
-    white-space: nowrap;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
   }
-  .carousel-block .hero-detail::after {
-    content: "";
-    position: absolute;
-    inset: -4px 0;
-  }
+  .carousel-block .hero-detail-label { display: none; }
+  .carousel-block .hero-detail-icon { display: block; }
 }
 .home-page .carousel-image::after {
   content: "";
@@ -210,8 +211,8 @@
 }
 @media (max-width: 639px) {
   .home-page .carousel-image::after {
-    inset: 0;
-    background: linear-gradient(to bottom, transparent, rgb(0 0 0 / .55) 40% 60%, var(--color-caption-scrim));
+    inset: 55% 0 0;
+    background: linear-gradient(to top, var(--color-caption-scrim), var(--color-transparent));
   }
 }
 .home-page .purpose-block .swiper { overflow: clip; }
