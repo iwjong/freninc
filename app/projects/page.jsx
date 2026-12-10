@@ -5,8 +5,8 @@ import { renderProjects } from "../../lib/render-projects";
 import "./projects.css";
 
 export const metadata = {
-  title: "Experience Design Projects | FREN Inc.",
-  description: "Explore FREN’s work in exhibition design, environmental graphics, wayfinding, and interactive experiences, from Telfair Museums to UVA Health Children’s.",
+  title: "Experience design projects | FREN Inc.",
+  description: "See FREN's exhibitions, wayfinding and interactive spaces, including work for Telfair Museums and UVA Health Children's.",
   alternates: { canonical: "/projects" },
 };
 

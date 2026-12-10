@@ -1,10 +1,10 @@
 import { studioEmail } from "../lib/inquiry";
 
 const prompts = {
-  project: ["What are you planning?", "Tell us about the place, the people it serves and what you hope to make possible."],
-  consulting: ["What would you like guidance on?", "Share the challenge, the decisions ahead and where an outside perspective could help."],
-  collaboration: ["What could we create together?", "Introduce your practice, the kind of partnership you have in mind and what you would bring to it."],
-  general: ["What would you like to talk about?", "For studio questions, speaking invitations or anything else, tell us a little more."],
+  project: ["What are you planning?", "Tell us about your space and who will use it."],
+  consulting: ["What would you like guidance on?", "Tell us where you need a hand."],
+  collaboration: ["What could we create together?", "Tell us about your work and how we might work together."],
+  general: ["What would you like to talk about?", "Ask a question or share an idea."],
 };
 
 export function initContactForm(form, signal) {
@@ -64,7 +64,7 @@ export function initContactForm(form, signal) {
     for (const field of form.querySelectorAll('input, textarea')) {
       if (field.disabled || field.closest('fieldset:disabled')) continue;
       if (['name', 'message'].includes(field.name)) {
-        field.setCustomValidity(field.value.trim().length < field.minLength ? `Please enter at least ${field.minLength} characters.` : '');
+        field.setCustomValidity(field.value.trim().length < field.minLength ? `Enter at least ${field.minLength} characters.` : '');
       }
       if (!field.checkValidity()) {
         setError(field.name, field.validationMessage);
@@ -74,7 +74,7 @@ export function initContactForm(form, signal) {
     if (invalid) { invalid.focus(); return; }
     const data = new FormData(form);
     if (String(data.get('_gotcha') || '').trim()) {
-      showStatus(`Please email ${studioEmail} to continue your inquiry.`, 'error');
+      showStatus(`Email ${studioEmail} to continue your inquiry.`, 'error');
       return;
     }
     data.set('name', String(data.get('name')).trim());
@@ -126,9 +126,9 @@ export function initContactForm(form, signal) {
         throw new Error('Inquiry was not accepted');
       }
       form.reset();
-      showStatus('Thanks. Your inquiry was submitted.', 'success');
+      showStatus('Thanks for getting in touch. Your inquiry has been sent.', 'success');
     } catch {
-      if (!signal.aborted) showStatus('We couldn’t confirm your submission. Your answers are still here. You can also email the studio directly.', 'error');
+      if (!signal.aborted) showStatus('Unable to confirm your submission. Your answers are still here. Try again or email the studio.', 'error');
     } finally {
       pending = false;
       fieldsets.forEach(([element, disabled]) => { element.disabled = disabled; });

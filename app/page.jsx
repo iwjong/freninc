@@ -7,7 +7,7 @@ import { siteDescription, siteName, siteUrl } from "../lib/site";
 import "./home.css";
 
 export const metadata = {
-  title: `${siteName} | Experience Design Agency`,
+  title: `${siteName} | Experience design agency`,
   alternates: { canonical: "/" },
 };
 

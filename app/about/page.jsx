@@ -3,8 +3,8 @@ import { readPage } from "../../lib/read-page";
 import "./about.css";
 
 export const metadata = {
-  title: "About the Studio | FREN Inc.",
-  description: "FREN is a local design agency in Savannah, Georgia. Our team designs exhibitions, wayfinding, public art and interactive media.",
+  title: "About | FREN Inc.",
+  description: "Meet FREN, an experience design agency in Savannah, Georgia, working across spatial design, illustration and interactive media.",
   alternates: { canonical: "/about" },
 };
 
