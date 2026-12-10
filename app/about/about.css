@@ -51,19 +51,18 @@
   height: auto;
   aspect-ratio: var(--fren-card-ratio);
 }
-.about-service-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 2.5vw, 40px); }
-.about-service-card.service-physical { background: var(--brand-yellow); color: var(--brand-navy); }
-.about-service-card.service-digital { background: var(--brand-olive); color: var(--color-text); }
-.about-service-card.service-installation { background: var(--brand-navy); color: var(--color-text); }
-.about-service-card.service-strategy { background: var(--brand-cool-gray); color: var(--brand-navy); }
+.about-service-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 2.5vw, 40px); background: var(--color-surface); color: var(--color-text); }
 .about-service-card h3 { max-width: 16ch; font-size: var(--about-title); line-height: var(--fren-heading-leading); letter-spacing: var(--fren-title-tracking); }
-.about-service-card .about-service-description { max-width: 45ch; margin-top: auto; padding-top: 16px; font-size: var(--fren-body); line-height: 1.5; color: inherit; }
+.about-service-card .about-service-description { max-width: 45ch; margin-top: auto; padding-top: 16px; font-size: var(--fren-body); line-height: 1.5; color: var(--color-body); }
 .about-service-card .capability-tags { margin-top: 16px; }
 .about-page .swiper[data-navigation-direction] { cursor: none; }
 .about-page .about-values-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-head-content); }
 .about-values-panel > h2 { font-size: var(--about-heading); letter-spacing: var(--fren-heading-tracking); line-height: var(--fren-heading-leading); }
 .about-page .about-values-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--about-gap); }
-.about-page .about-values-grid li { container-type: inline-size; min-width: 0; padding-top: 20px; border-top: 1px solid var(--color-divider); }
+.about-page .about-values-grid li { container-type: inline-size; min-width: 0; }
+/* Every mark is 36px tall; the Grow row runs wider than the others. Lines match the hairline dividers: 1px in the divider gray, at any size. */
+.about-value-icon * { vector-effect: non-scaling-stroke; }
+.about-value-icon { display: block; width: auto; height: 36px; margin-bottom: var(--gap-media-text); color: var(--color-divider); }
 .about-values-grid h3 { margin: 0; font-size: clamp(.875rem, 5.3cqi, var(--about-title)); letter-spacing: var(--fren-title-tracking); line-height: var(--fren-heading-leading); }
 .about-value-mark { position: relative; top: .355em; color: #707070; font-size: 2.025em; font-weight: var(--weight-regular); line-height: 0; }
 .about-value-phrase { font-weight: var(--weight-regular); }

@@ -2,9 +2,6 @@
 /* Critique: use a fixed editorial scale with light headlines, book text and restrained medium accents. */
 :root {
   --brand-yellow: #fff6a8;
-  --brand-olive: #79725a;
-  --brand-navy: #0c2939;
-  --brand-cool-gray: #d9dee1;
   --color-background: #000;
   /* Matches the matte baked into the purpose GIFs. */
   --color-surface: #181818;
