@@ -2399,7 +2399,7 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
 .cookie-bar-wrapper { position: fixed; bottom: 0; left: 0; width: 100%; z-index: 90; }
 .reference-arrow-cursor {
   display: none; position: fixed; z-index: 110; pointer-events: none;
-  width: 56px; height: 56px; border-radius: var(--radius-control);
+  width: 56px; height: 56px; border-radius: 50%;
   place-items: center; background: var(--color-paper);
   transform: translate(-50%, -50%);
   transition: transform 700ms ease-out, filter 120ms ease-out;

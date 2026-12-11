@@ -38,7 +38,7 @@
   inline-size: 44px;
   block-size: 44px;
   padding: 0;
-  border-radius: var(--radius-control);
+  border-radius: 50%;
 }
 .project-heading button[aria-expanded="true"] .project-toggle-vertical { display: none; }
 .projects-page .project-title { max-width: 52rem; }
