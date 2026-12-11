@@ -111,6 +111,13 @@ export default function SitePage({ html }) {
     }) : null;
     if (schoolCardObserver) schoolCardObserver.observe(serviceCard, { box: "border-box" });
 
+    // The SCAD photos are gray until hovered. Touch screens have no hover, so there the photo
+    // crossing the middle of the screen is marked and shown in color (see about.css).
+    const schoolCenterObserver = schoolGallery ? new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) target.classList.toggle("is-centered", isIntersecting);
+    }, { rootMargin: "0px -50% 0px -50%" }) : null;
+    schoolGallery?.querySelectorAll(".swiper-slide").forEach((slide) => schoolCenterObserver.observe(slide));
+
     page.querySelectorAll(".project-heading button").forEach((button) => {
       const details = document.getElementById(button.getAttribute("aria-controls"));
       let animation;
@@ -255,6 +262,7 @@ export default function SitePage({ html }) {
       purposeObserver.disconnect();
       stopPurposeMarks?.();
       schoolCardObserver?.disconnect();
+      schoolCenterObserver?.disconnect();
       observer.disconnect();
       videos.forEach((video) => video.pause());
       carousels.forEach((swiper) => swiper.destroy(true, true));

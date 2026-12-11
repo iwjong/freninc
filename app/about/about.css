@@ -23,6 +23,15 @@
 .about-hero-media figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; color: var(--about-muted); font-size: var(--fren-label); line-height: 1.4; }
 .about-school-photo { width: 100%; min-width: 0; overflow: clip; background: var(--about-surface); aspect-ratio: 4 / 3; }
 .about-school-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The SCAD photos rest in gray and return to color under the pointer. The filter is on the figure so a photo's colored backing turns gray with it. */
+.about-school-gallery .about-school-photo { filter: grayscale(1); transition: filter 300ms ease-out; }
+@media (hover: hover) {
+  .about-school-gallery .swiper-slide:hover .about-school-photo { filter: none; }
+}
+/* Without hover (phones, tablets) the photo in the middle of the screen is the one in color. */
+@media (hover: none), (pointer: coarse) {
+  .about-school-gallery .swiper-slide.is-centered .about-school-photo { filter: none; }
+}
 .about-school-photo-book { background: #cad3e2; }
 .about-school-photo-book img { object-fit: contain; transform: scale(1.05); }
 .about-page .about-section-heading { margin-bottom: var(--gap-head-content); }
