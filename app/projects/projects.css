@@ -79,6 +79,11 @@
 /* Match the row's line box so the smaller label shares its baseline grid. */
 .projects-page .fact-label { font-size: var(--fren-label); line-height: calc(var(--fren-body) * var(--fren-body-leading)); }
 .projects-page .project-images { margin-top: 0; }
+/* This image has a black ground, so on the black page its edges disappear and it looks cropped. A hairline shows where it ends. */
+#world-outreach-church .swiper-slide:has(img[src$="/gallery-1.jpg"]) .media-image::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--color-border-light); border-radius: var(--radius-media); pointer-events: none; }
+/* The file has a one-pixel light column on its left and right edges. Enlarging the image slightly inside its frame crops them away. */
+#world-outreach-church .media-image:has(img[src$="/gallery-5.jpg"]) { overflow: clip; }
+#world-outreach-church img[src$="/gallery-5.jpg"] { scale: 1.008; }
 .project-image-caption {
   width: 0;
   min-width: 100%;

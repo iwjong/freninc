@@ -89,6 +89,18 @@ export default function SitePage({ html }) {
     }, { rootMargin: "400px" });
     page.querySelectorAll(".swiper").forEach((element) => carouselObserver.observe(element));
 
+    // The purpose marks load their animation code when the section comes near the viewport.
+    const purposeBlock = page.querySelector(".purpose-block");
+    let stopPurposeMarks;
+    const purposeObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      purposeObserver.disconnect();
+      import("./purpose-marks").then(({ initPurposeMarks }) => {
+        if (!controller.signal.aborted) stopPurposeMarks = initPurposeMarks(purposeBlock);
+      }).catch((error) => console.error("Unable to animate the purpose marks", error));
+    }, { rootMargin: "400px" });
+    if (purposeBlock?.querySelector(".purpose-mark")) purposeObserver.observe(purposeBlock);
+
     // Service copy can make mobile cards taller than 4:3. Match the photo row
     // to that rendered height, including after font loading or viewport changes.
     const schoolGallery = page.querySelector(".about-school-gallery");
@@ -240,6 +252,8 @@ export default function SitePage({ html }) {
       controller.abort();
       hideCursor();
       carouselObserver.disconnect();
+      purposeObserver.disconnect();
+      stopPurposeMarks?.();
       schoolCardObserver?.disconnect();
       observer.disconnect();
       videos.forEach((video) => video.pause());

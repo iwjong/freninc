@@ -1,24 +1,51 @@
 /* Hallmark · typography polish · genre: editorial · built: the project · redesign: polish */
 /* Critique: use a fixed editorial scale with light headlines, book text and restrained medium accents. */
 :root {
-  --brand-yellow: #fff6a8;
+  /* Palette: flat color fields, each set with one ink, after type-specimen pages.
+     Primitives are named by hue and are only used through the role tokens below. */
+  --palette-orange: #d93f03;
+  --palette-orange-line: #c13803;
+  --palette-slate: #3c585f;
+  --palette-slate-line: #51676c;
+  --palette-peach: #ffe6d9;
+  --palette-mint: #d7ffd6;
+  --palette-mint-line: #c1e7c1;
+  --palette-forest: #132d22;
+  --palette-yellow: #ffcc01;
+  --palette-yellow-line: #e2b500;
+  /* A field is a flat panel: its ground, the one ink set on it, and a hairline a step off the ground. */
+  --color-field-1: var(--palette-orange);
+  --color-field-1-ink: var(--color-ink);
+  --color-field-1-line: var(--palette-orange-line);
+  --color-field-2: var(--palette-slate);
+  --color-field-2-ink: var(--palette-peach);
+  --color-field-2-line: var(--palette-slate-line);
+  --color-field-3: var(--palette-mint);
+  --color-field-3-ink: var(--palette-forest);
+  --color-field-3-line: var(--palette-mint-line);
+  --color-field-4: var(--palette-yellow);
+  --color-field-4-ink: var(--color-ink);
+  --color-field-4-line: var(--palette-yellow-line);
   --color-background: #000;
-  /* Matches the matte baked into the purpose GIFs. */
   --color-surface: #181818;
   --color-surface-raised: #262626;
   --color-text: #fff;
-  --color-text-secondary: #8c8c8c;
-  --color-body: #a6a6a6;
+  --color-text-secondary: #555;
+  --color-body: #555;
   --color-body-on-light: #333;
   --color-body-on-photo: #e0e0e0;
-  --color-text-muted: #8c8c8c;
+  --color-text-muted: #555;
   --color-paper: #fff;
   --color-ink: #000;
   --color-ink-secondary: #505050;
-  --color-accent: var(--brand-yellow);
+  --color-accent: var(--palette-yellow);
   --color-footer: var(--color-surface);
   --color-border: #6e6e6e;
+  /* A lighter hairline for outlining media that would otherwise merge with the black page. */
+  --color-border-light: #555;
   --color-divider: #2b2b2b;
+  /* Hairlines of the purpose marks, which sit on the black page background. */
+  --color-divider-on-surface: #2d2d2d;
   --color-error: #e0e0e0;
   --color-caption-scrim: rgb(0 0 0 / .75);
   --color-transparent: transparent;
@@ -2426,10 +2453,24 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
   border-radius: var(--radius-control);
   overflow-wrap: anywhere;
 }
-.purpose-block .thumbnail { background-color: var(--color-surface); }
-.purpose-gif { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12%; object-fit: contain; }
-.purpose-gif[src$="purpose-01.gif"] { padding: 10%; }
-.purpose-gif[src$="purpose-03.gif"] { padding: 5%; }
+.purpose-block .thumbnail { background-color: var(--color-background); }
+/* Purpose marks: line drawings in the style of the About marks, one shape filled at a time.
+   components/purpose-marks.js fades the fills and moves the shapes; without it they rest as outlines. */
+.purpose-mark { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12%; overflow: visible; background: var(--color-background); color: var(--color-divider-on-surface); }
+/* Each mark leaves the room its movement needs: the ring opens out, the frame turns on its corner. */
+.purpose-mark[data-mark="people"] { padding: 10%; }
+.purpose-mark[data-mark="space"] { padding: 6%; }
+.purpose-mark[data-mark="exploration"] { padding: 5%; }
+.purpose-mark * { vector-effect: non-scaling-stroke; }
+.purpose-mark-fills { fill: var(--purpose-fill-1); fill-opacity: 0; }
+/* Shapes take the four field colors in turn. Each mark starts the cycle at a different color. */
+.purpose-mark-fills > :nth-child(4n + 2) { fill: var(--purpose-fill-2); }
+.purpose-mark-fills > :nth-child(4n + 3) { fill: var(--purpose-fill-3); }
+.purpose-mark-fills > :nth-child(4n + 4) { fill: var(--purpose-fill-4); }
+.purpose-mark[data-mark="people"] { --purpose-fill-1: var(--color-field-4); --purpose-fill-2: var(--color-field-1); --purpose-fill-3: var(--color-field-3); --purpose-fill-4: var(--color-field-2); }
+.purpose-mark[data-mark="space"] { --purpose-fill-1: var(--color-field-3); --purpose-fill-2: var(--color-field-2); --purpose-fill-3: var(--color-field-4); --purpose-fill-4: var(--color-field-1); }
+.purpose-mark[data-mark="exploration"] { --purpose-fill-1: var(--color-field-1); --purpose-fill-2: var(--color-field-3); --purpose-fill-3: var(--color-field-2); --purpose-fill-4: var(--color-field-4); }
+.purpose-mark-lines { stroke: currentColor; stroke-width: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition-duration: 0s !important; }
 }

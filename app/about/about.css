@@ -52,15 +52,27 @@
   height: auto;
   aspect-ratio: var(--fren-card-ratio);
 }
-.about-service-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 2.5vw, 40px); background: var(--color-surface); color: var(--color-text); }
-.about-service-card h3 { max-width: 16ch; font-size: var(--about-title); line-height: var(--fren-heading-leading); letter-spacing: var(--fren-title-tracking); }
-.about-service-card .about-service-description { max-width: 45ch; margin-top: auto; padding-top: 16px; font-size: var(--fren-body); line-height: 1.5; color: var(--color-body); }
-.about-service-card .capability-tags { margin-top: 16px; }
+/* Each service card is one flat color field set in a single ink, like a type-specimen page. */
+.about-service-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 2.5vw, 40px); background: var(--field); color: var(--field-ink); }
+.about-service-card.service-physical { --field: var(--color-field-1); --field-ink: var(--color-field-1-ink); --field-line: var(--color-field-1-line); }
+.about-service-card.service-digital { --field: var(--color-field-2); --field-ink: var(--color-field-2-ink); --field-line: var(--color-field-2-line); }
+.about-service-card.service-installation { --field: var(--color-field-3); --field-ink: var(--color-field-3-ink); --field-line: var(--color-field-3-line); }
+.about-service-card.service-strategy { --field: var(--color-field-4); --field-ink: var(--color-field-4-ink); --field-line: var(--color-field-4-line); }
+.about-service-card h3 { max-width: 16ch; font-size: var(--about-heading); line-height: var(--fren-heading-leading); letter-spacing: var(--fren-heading-tracking); }
+.about-service-card .about-service-description { margin-top: auto; padding-top: 16px; font-size: var(--fren-body); line-height: 1.5; color: var(--field-ink); }
+.about-service-card .capability-tags { margin-top: 16px; margin-bottom: 16px; }
+/* Tags invert the card: the field's ink as the fill, the field's ground as the text. */
+.about-service-card .capability-tags > li { border-color: var(--field-ink); background: var(--field-ink); color: var(--field); }
 .about-page .swiper[data-navigation-direction] { cursor: none; }
 .about-page .about-values-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-head-content); }
 .about-values-panel > h2 { font-size: var(--about-heading); letter-spacing: var(--fren-heading-tracking); line-height: var(--fren-heading-leading); }
 .about-page .about-values-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--about-gap); }
 .about-page .about-values-grid li { container-type: inline-size; min-width: 0; }
+/* Each mark mixes two palette colors: the middle step takes the second. The lines stay in the divider gray. */
+.about-values-grid li:nth-child(1) { --about-mark-fill: var(--color-field-4); --about-mark-fill-2: var(--color-field-1); }
+.about-values-grid li:nth-child(2) { --about-mark-fill: var(--color-field-3); --about-mark-fill-2: var(--color-field-2-ink); }
+.about-values-grid li:nth-child(3) { --about-mark-fill: var(--color-field-2-ink); --about-mark-fill-2: var(--color-field-4); }
+.about-values-grid li:nth-child(4) { --about-mark-fill: var(--color-field-1); --about-mark-fill-2: var(--color-field-3); }
 /* Every mark is 36px tall; the Grow row runs wider than the others. Lines match the hairline dividers: 1px in the divider gray, at any size. */
 .about-value-icon * { vector-effect: non-scaling-stroke; }
 .about-value-icon { display: block; width: auto; height: 36px; margin-bottom: var(--gap-media-text); color: var(--color-divider); }
@@ -70,7 +82,7 @@
    the site-wide `animation: none !important` in globals.css. */
 .about-value-icon > * { fill: var(--about-mark-fill); fill-opacity: 0; animation: about-mark-fill 6s ease-in-out infinite !important; animation-delay: calc(var(--step) * 1.5s) !important; }
 .about-value-icon .m1 { --step: 0; }
-.about-value-icon .m2 { --step: 1; }
+.about-value-icon .m2 { --step: 1; fill: var(--about-mark-fill-2, var(--about-mark-fill)); }
 .about-value-icon .m3 { --step: 2; }
 /* A shape's turn lasts a quarter of the loop (1.5s); it fades over the first third of each turn. */
 @keyframes about-mark-fill {
@@ -111,8 +123,8 @@
   .about-school-photo-book img { transform: none; }
   .about-services-gallery .swiper-slide { align-self: stretch; }
   .about-service-card { padding: 16px; }
-  .about-service-card h3 { max-width: none; line-height: 1.15; }
-  .about-service-card .capability-tags { margin-top: 12px; }
+  .about-service-card h3 { max-width: none; font-size: var(--about-title); line-height: 1.15; letter-spacing: var(--fren-title-tracking); }
+  .about-service-card .capability-tags { margin-top: 12px; margin-bottom: 12px; }
   .about-service-card .about-service-description { padding-top: 12px; font-size: var(--fren-label); line-height: 1.3; }
   .about-page .about-values-grid { grid-template-columns: minmax(0, 1fr); }
 }
