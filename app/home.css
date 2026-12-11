@@ -13,8 +13,13 @@
 }
 .home-page .home-statement { font-size: var(--fren-statement); }
 .home-page .home-intro .text-container { width: 92%; max-width: 52rem; }
+/* On desktop the statement gets a little more room above and below. */
+@media (min-width: 1024px) {
+  .home-page .home-intro { padding-top: clamp(32px, 3vw, 48px); padding-bottom: calc(var(--fren-section-space) + clamp(32px, 3vw, 48px)); }
+}
 @media (max-width: 639px) {
-  .home-page .home-statement { font-size: clamp(1.25rem, 6.9vw, var(--fren-statement)); }
+  /* Sized so the longer half of the statement (16.7em wide) fits the phone's width: two lines, breaking at the comma. */
+  .home-page .home-statement { font-size: clamp(1rem, 5.3vw, var(--fren-statement)); }
   .home-statement br { display: none; }
 }
 .home-page .carousel-block .caption {
