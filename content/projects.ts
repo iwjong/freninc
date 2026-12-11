@@ -30,7 +30,7 @@ export const projects: Project[] = [
     client: "Telfair Museums",
     service: "Environmental graphics, digital media, interactive exhibits",
     year: "2025",
-    media: numbered("tcam-maritime", 29),
+    media: numbered("tcam-maritime", 25),
   },
   {
     id: "telfair-impressionism",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     client: "Telfair Museums",
     service: "Visual identity, storytelling, digital experiences",
     year: "2022 - 2023",
-    media: numbered("tcam-impressionism", 30),
+    media: numbered("tcam-impressionism", 31),
   },
   {
     id: "uva-experience-design",

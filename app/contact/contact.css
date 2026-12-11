@@ -61,8 +61,10 @@
  .contact-form-column { max-width: none; }
 }
 @media (max-width: 639px) {
- .contact-layout { gap: 40px; }
- .contact-intro h1 { font-size: min(var(--fren-display), 8.5vw); }
+ .contact-page { padding-bottom: var(--fren-section-space); }
+ .contact-layout { gap: var(--fren-section-space); }
+ .contact-intro h1,
+ .contact-details h2 { font-size: var(--fren-title); }
  .contact-intro > p { font-size: var(--fren-body); }
  .contact-details, .inquiry-fields { grid-template-columns: minmax(0, 1fr); }
  .inquiry-submit button { width: 100%; }

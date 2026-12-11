@@ -1493,30 +1493,6 @@ img,video{
   width:fit-content;
   margin-left:auto;
 }
-.category-list-wrapper{
-  gap:5.1282051282vw;
-  row-gap:16.4102564103vw;
-}
-@media (min-width:640px){
-.category-list-wrapper{
-  gap:2.688172043vw;
-}
-}
-@media (min-width:1280px){
-.category-list-wrapper{
-  gap:1.0416666667vw;
-}
-}
-@media (min-width:640px){
-.category-list-wrapper{
-  row-gap:8.6021505376vw;
-}
-}
-@media (min-width:1280px){
-.category-list-wrapper{
-  row-gap:1.0416666667vw;
-}
-}
 .category-list-image{
   overflow:hidden;
   aspect-ratio:var(--fren-card-ratio);
@@ -2415,11 +2391,22 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
 .reference-details { overflow: hidden; }
 .swiper { --swiper-wrapper-transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
 @media (max-width: 639px) {
-  :root { --fren-mobile-card-peek: 24px; }
+  /* Phones use two sizes only: 16px for titles, 14px for body text. */
+  :root {
+    --fren-mobile-card-peek: 24px;
+    /* Sections sit more than twice as far apart as the 56px they had. */
+    --fren-section-space: 120px;
+    --fren-display: 16px;
+    --fren-statement: 16px;
+    --fren-heading: 16px;
+    --fren-title: 16px;
+    --fren-body: 14px;
+    --fren-label: 14px;
+  }
   .purpose-block .swiper-slide {
     max-width: calc(100% - 16px - var(--fren-mobile-card-peek));
   }
-  :is(.focus-block, .about-page) .swiper-slide {
+  :is(.focus-block, .category-list-block, .about-page) .swiper-slide {
     /* These galleries already have 8px of space at the right edge. */
     max-width: calc(100% - 8px - var(--fren-mobile-card-peek));
   }
@@ -2530,6 +2517,7 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
   .legal-nav { position: sticky; top: 110px; max-height: calc(100dvh - 142px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
 }
 @media (max-width: 639px) {
+  .legal-content { font-size: var(--fren-body); }
   .legal-content h2 { font-size: var(--fren-title); }
   .legal-content section { margin-bottom: 44px; }
   .legal-intro { font-size: var(--fren-body); }

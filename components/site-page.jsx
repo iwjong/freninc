@@ -19,12 +19,12 @@ export default function SitePage({ html }) {
     });
     const carousels = [];
     const mouseNavigation = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const cardGalleries = ".about-team, .about-school-archive, .about-capabilities, .about-process, .focus-block";
+    const cardGalleries = ".about-team, .about-school-archive, .about-capabilities, .about-process, .focus-block, .category-list-block";
     const clickGalleries = `${cardGalleries}, .purpose-block`;
     const galleryDirection = (event, element, target = event.target) => {
       const button = target.closest(".nav-button");
       if (button) return button.classList.contains("prev") ? "prev" : "next";
-      if (!element.closest(clickGalleries)) return null;
+      if (!element.swiper || !element.closest(clickGalleries)) return null;
       if (!mouseNavigation.matches || event.pointerType === "touch") return null;
       if (target.closest("a, button, summary, input, textarea, select")) return null;
       const bounds = element.getBoundingClientRect();
@@ -38,8 +38,8 @@ export default function SitePage({ html }) {
     let swiperModules;
     const initCarousel = async (element) => {
       swiperModules ??= import("./carousel");
-      const { Swiper, A11y, Autoplay, Keyboard } = await swiperModules;
-      if (controller.signal.aborted) return;
+      const { Swiper, A11y, Keyboard } = await swiperModules;
+      if (controller.signal.aborted || (element === purposeGallery && !purposeStacked.matches)) return;
       const hero = element.closest(".carousel-block");
       const purpose = element.closest(".purpose-block");
       const cardGallery = element.closest(cardGalleries);
@@ -49,17 +49,17 @@ export default function SitePage({ html }) {
         const image = element.querySelectorAll(".swiper-slide")[initialSlide]?.querySelector("img");
         if (image) { image.loading = "eager"; image.fetchPriority = "high"; }
       }
-      const canLoop = !purpose && !cardGallery && slideCount > 2;
+      // Every gallery loops and none moves by itself. Two slides cannot loop, so those rewind.
+      const canLoop = slideCount > 2;
       const swiper = new Swiper(element, {
-        modules: [A11y, Autoplay, Keyboard],
+        modules: [A11y, Keyboard],
         slidesPerView: "auto",
         initialSlide,
         loop: canLoop,
-        rewind: Boolean(hero) && !canLoop,
+        rewind: !canLoop,
         speed: reducedMotion ? 0 : 650,
         spaceBetween: purpose || cardGallery ? 16 : 0,
-        breakpoints: cardGallery ? { 640: { spaceBetween: 24 } } : undefined,
-        autoplay: hero && !reducedMotion ? { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true } : false,
+        breakpoints: purpose || cardGallery ? { 640: { spaceBetween: 24 } } : undefined,
         keyboard: { enabled: true, onlyInViewport: true },
         navigation: false,
       });
@@ -74,10 +74,6 @@ export default function SitePage({ html }) {
       });
       swiper.on("toEdge fromEdge lock unlock resize update enable disable", refreshCursor);
       refreshCursor(swiper);
-      listen(element, "focusin", () => swiper.autoplay?.stop());
-      listen(element, "focusout", () => {
-        if (hero && !reducedMotion && !document.hidden && !element.contains(document.activeElement)) swiper.autoplay.start();
-      });
       carousels.push(swiper);
     };
     const carouselObserver = new IntersectionObserver((entries) => {
@@ -87,7 +83,23 @@ export default function SitePage({ html }) {
         initCarousel(target).catch((error) => console.error("Unable to initialize gallery", error));
       }
     }, { rootMargin: "400px" });
-    page.querySelectorAll(".swiper").forEach((element) => carouselObserver.observe(element));
+    // The purpose rows are a gallery only below 768px, where they would otherwise stack.
+    // From there up they are a zigzag, so Swiper is removed again.
+    const purposeGallery = page.querySelector(".purpose-block .swiper");
+    const purposeStacked = window.matchMedia("(max-width: 767px)");
+    const syncPurposeGallery = () => {
+      if (purposeStacked.matches) return carouselObserver.observe(purposeGallery);
+      carouselObserver.unobserve(purposeGallery);
+      const swiper = purposeGallery.swiper;
+      if (!swiper) return;
+      swiper.destroy(true, true);
+      purposeGallery.removeAttribute("tabindex");
+    };
+    page.querySelectorAll(".swiper").forEach((element) => { if (element !== purposeGallery) carouselObserver.observe(element); });
+    if (purposeGallery) {
+      syncPurposeGallery();
+      listen(purposeStacked, "change", syncPurposeGallery);
+    }
 
     // The purpose marks load their animation code when the section comes near the viewport.
     const purposeBlock = page.querySelector(".purpose-block");
@@ -242,13 +254,7 @@ export default function SitePage({ html }) {
       }
     });
     videos.forEach((video) => observer.observe(video));
-    listen(document, "visibilitychange", () => {
-      carousels.forEach((swiper) => {
-        if (document.hidden) swiper.autoplay?.stop();
-        else if (swiper.params.autoplay && !reducedMotion && !swiper.el.contains(document.activeElement)) swiper.autoplay.start();
-      });
-      videos.forEach(updateVideo);
-    });
+    listen(document, "visibilitychange", () => videos.forEach(updateVideo));
 
     if (window.location.hash) {
       const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));

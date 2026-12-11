@@ -16,9 +16,10 @@
   </div>
  </section>
  <!-- About, Projects, In progress -->
- <section class="category-list-block">
-  <ul class="category-list-wrapper container grid grid-cols-1 xl:grid-cols-3">
-   <li>
+ <section class="category-list-block container">
+  <div class="swiper" aria-label="About, projects and work in progress">
+  <ul class="swiper-wrapper">
+   <li class="swiper-slide">
     <div class="block-title">
      <div class="flex items-center justify-between">
       <div>
@@ -30,13 +31,13 @@
       </div>
      </div>
     </div>
-    <a aria-label="Meet FREN" class="category-list-image radius relative block" href="/about">
+    <div class="category-list-image radius relative block">
      <div class="category-list-image" style="overflow:hidden;position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none">
       <picture>
        <img alt="" decoding="async" loading="lazy" src="/assets/home/about.jpg" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none"/>
       </picture>
      </div>
-    </a>
+    </div>
     <p class="category-list-desc body-large">
      Get to know our team and how we work.
     </p>
@@ -44,7 +45,7 @@
      Meet FREN
     </a>
    </li>
-   <li>
+   <li class="swiper-slide">
     <div class="block-title">
      <div class="flex items-center justify-between">
       <div>
@@ -56,13 +57,13 @@
       </div>
      </div>
     </div>
-    <a aria-label="View projects" class="category-list-image radius relative block" href="/projects">
+    <div class="category-list-image radius relative block">
      <div class="category-list-image" style="overflow:hidden;position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none">
       <picture>
        <img alt="" decoding="async" loading="lazy" src="<!-- home-category-projects -->" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none"/>
       </picture>
      </div>
-    </a>
+    </div>
     <p class="category-list-desc body-large">
      See our exhibitions, public art and interactive spaces.
     </p>
@@ -70,25 +71,25 @@
      View projects
     </a>
    </li>
-   <li>
+   <li class="swiper-slide">
     <div class="block-title">
      <div class="flex items-center justify-between">
       <div>
        <h2 class="h1">
-        <a href="/projects#in-progress">In progress</a>
+        In progress
        </h2>
       </div>
       <div class="link-or-button">
       </div>
      </div>
     </div>
-    <a aria-label="View work in progress" class="category-list-image radius relative block" href="/projects#in-progress">
+    <div class="category-list-image radius relative block">
      <div class="category-list-image" style="overflow:hidden;position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none">
       <picture>
        <img alt="" decoding="async" loading="lazy" src="<!-- home-category-progress -->" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none"/>
       </picture>
      </div>
-    </a>
+    </div>
     <p class="category-list-desc body-large">
      A look at what we're working on.
     </p>
@@ -97,38 +98,41 @@
     </a>
    </li>
   </ul>
+  </div>
  </section>
  <!-- Our purpose -->
  <section class="purpose-block container" aria-label="Our purpose">
-  <ul class="purpose-rows">
-   <li class="purpose-row">
+  <div class="swiper">
+  <ul class="swiper-wrapper purpose-rows">
+   <li class="swiper-slide purpose-row">
     <div class="purpose-figure">
      <svg class="purpose-mark" data-mark="people" aria-hidden="true" focusable="false" viewBox="31.0 31.0 578.0 578.0" fill="none"><g class="purpose-mark-fills"><path d="M320 114A66 66 0 0 1 320 246A66 66 0 0 1 320 114Z"/><path d="M498.4 217A66 66 0 0 1 384.09 283A66 66 0 0 1 498.4 217Z"/><path d="M498.4 423A66 66 0 0 1 384.09 357A66 66 0 0 1 498.4 423Z"/><path d="M320 526A66 66 0 0 1 320 394A66 66 0 0 1 320 526Z"/><path d="M141.6 423A66 66 0 0 1 255.91 357A66 66 0 0 1 141.6 423Z"/><path d="M141.6 217A66 66 0 0 1 255.91 283A66 66 0 0 1 141.6 217Z"/></g><g class="purpose-mark-lines"><polygon points="320 180 441.24 250 441.24 390 320 460 198.76 390 198.76 250"/><path d="M320 114A66 66 0 0 1 320 246A66 66 0 0 1 320 114Z"/><path d="M498.4 217A66 66 0 0 1 384.09 283A66 66 0 0 1 498.4 217Z"/><path d="M498.4 423A66 66 0 0 1 384.09 357A66 66 0 0 1 498.4 423Z"/><path d="M320 526A66 66 0 0 1 320 394A66 66 0 0 1 320 526Z"/><path d="M141.6 423A66 66 0 0 1 255.91 357A66 66 0 0 1 141.6 423Z"/><path d="M141.6 217A66 66 0 0 1 255.91 283A66 66 0 0 1 141.6 217Z"/></g></svg>
     </div>
     <div class="purpose-row-copy">
      <h3>Start with people</h3>
-     <p>Every project begins with the people who will use the space. Research, listening and observation show us how visitors, staff and communities move through a place. Those insights shape the user journey and guide each design decision that follows.</p>
+     <p>We listen to the people who will use a space, watch how they move through it and design from what we learn.</p>
     </div>
    </li>
-   <li class="purpose-row">
+   <li class="swiper-slide purpose-row">
     <div class="purpose-figure">
      <svg class="purpose-mark" data-mark="space" aria-hidden="true" focusable="false" viewBox="58.5 58.5 523.0 523.0" fill="none"><g class="purpose-mark-turn"><g class="purpose-mark-fills"><rect x="142" y="142" width="356" height="112" rx="56"/><rect x="386" y="142" width="112" height="356" rx="56"/><rect x="142" y="386" width="356" height="112" rx="56"/><rect x="142" y="142" width="112" height="356" rx="56"/></g><g class="purpose-mark-lines"><circle cx="198" cy="198" r="56"/><circle cx="442" cy="198" r="56"/><circle cx="442" cy="442" r="56"/><circle cx="198" cy="442" r="56"/><path d="M198 142H442M498 198V442M442 498H198M142 442V198M198 254H442M386 198V442M442 386H198M254 442V198"/></g></g></svg>
     </div>
     <div class="purpose-row-copy">
      <h3>Connect space and story</h3>
-     <p>We bring space and story together through experience design. Spatial design, visual storytelling and interactive media work as one system. Each touchpoint carries the same narrative, so a place reads as one coherent experience.</p>
+     <p>We plan the space, the visuals and the interactive media together, so every part of a place tells the same story.</p>
     </div>
    </li>
-   <li class="purpose-row">
+   <li class="swiper-slide purpose-row">
     <div class="purpose-figure">
      <svg class="purpose-mark" data-mark="exploration" aria-hidden="true" focusable="false" viewBox="86.95 86.95 466.1 466.1" fill="none"><g class="purpose-mark-fills"><path d="M100 320A44 44 0 0 1 188 320A44 44 0 0 1 100 320Z"/><path d="M188 320A44 44 0 0 1 276 320A44 44 0 0 1 188 320Z"/><path d="M276 320A44 44 0 0 1 364 320A44 44 0 0 1 276 320Z"/><path d="M452 320A44 44 0 0 1 364 320A44 44 0 0 1 452 320Z"/><path d="M540 320A44 44 0 0 1 452 320A44 44 0 0 1 540 320Z"/></g><g class="purpose-mark-lines"><path d="M100 320A44 44 0 0 1 188 320A44 44 0 0 1 100 320Z"/><path d="M188 320A44 44 0 0 1 276 320A44 44 0 0 1 188 320Z"/><path d="M276 320A44 44 0 0 1 364 320A44 44 0 0 1 276 320Z"/><path d="M452 320A44 44 0 0 1 364 320A44 44 0 0 1 452 320Z"/><path d="M540 320A44 44 0 0 1 452 320A44 44 0 0 1 540 320Z"/></g></svg>
     </div>
     <div class="purpose-row-copy">
      <h3>Invite exploration</h3>
-     <p>We design journeys that people can make their own. Clear wayfinding gives a place its structure, and open-ended moments invite people to discover and take part. We design for different ages, abilities and paces.</p>
+     <p>Clear wayfinding gives a place its structure, and open-ended moments let people of different ages, abilities and paces explore it their own way.</p>
     </div>
    </li>
   </ul>
+  </div>
  </section>
  <!-- Areas of focus -->
  <section class="focus-block container" aria-labelledby="focus-title">

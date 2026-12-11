@@ -18,8 +18,6 @@
   .home-page .home-intro { padding-top: clamp(32px, 3vw, 48px); padding-bottom: calc(var(--fren-section-space) + clamp(32px, 3vw, 48px)); }
 }
 @media (max-width: 639px) {
-  /* Sized so the longer half of the statement (16.7em wide) fits the phone's width: two lines, breaking at the comma. */
-  .home-page .home-statement { font-size: clamp(1rem, 5.3vw, var(--fren-statement)); }
   .home-statement br { display: none; }
 }
 .home-page .carousel-block .caption {
@@ -52,8 +50,13 @@
 .home-page .category-list-image { margin-bottom: var(--gap-media-text); }
 .home-page .category-list-image .category-list-image { margin-bottom: 0; }
 .home-page .category-list-desc { margin-bottom: 20px; }
-@media (max-width: 1279px) {
-  .home-page .category-list-wrapper { row-gap: 48px; }
+/* About, Projects, In progress: a swipeable row like the focus cards; from 1024px the three fit side by side and the row locks.
+   Below that the cards are wide enough that the third starts out of view, which the loop needs. */
+.category-list-block .swiper-slide { display: flex; flex-direction: column; width: min(100%, clamp(28rem, 48vw, 37.333rem)); height: auto; }
+/* Descriptions wrap to different line counts; the buttons still line up along the bottom of the row. */
+.category-list-block .cta-small { align-self: flex-start; margin-top: auto; }
+@media (min-width: 1024px) {
+  .category-list-block .swiper-slide { width: calc((100% - 48px) / 3); }
 }
 .home-page .text-container .copy-lead { max-width: 60ch; margin-inline: auto; }
 .home-page .block-title { margin-bottom: var(--gap-head-content); }
@@ -61,9 +64,9 @@
 .home-page .block-title .copy-lead { max-width: 60ch; margin-top: var(--gap-title-lead); }
 .home-page .purpose-copy { margin-top: var(--gap-media-text); }
 .home-page .purpose-copy h3 { width: auto; margin-bottom: var(--gap-subtitle-body); }
-.focus-block .focus-gallery { overflow: clip; padding: 8px; margin: -8px; }
-.focus-block .focus-gallery[data-navigation-direction] { cursor: none; }
-.focus-block .focus-gallery:not(.swiper-initialized) .swiper-wrapper { gap: 16px; }
+:is(.focus-block .focus-gallery, .category-list-block .swiper) { overflow: clip; padding: 8px; margin: -8px; }
+:is(.focus-block .focus-gallery, .category-list-block .swiper)[data-navigation-direction] { cursor: none; }
+:is(.focus-block .focus-gallery, .category-list-block .swiper):not(.swiper-initialized) .swiper-wrapper { gap: 16px; }
 .focus-gallery .focus-card {
   position: relative;
   display: flex;
@@ -83,7 +86,7 @@
 .focus-gallery .focus-card:nth-child(4n + 4) { --field: var(--color-field-4); --field-ink: var(--color-field-4-ink); }
 .focus-gallery .focus-card::after { content: ""; position: absolute; inset: 0; background: var(--field); mix-blend-mode: color; opacity: .05; pointer-events: none; }
 @media (min-width: 640px) {
-  .focus-block .focus-gallery:not(.swiper-initialized) .swiper-wrapper { gap: 24px; }
+  :is(.focus-block .focus-gallery, .category-list-block .swiper):not(.swiper-initialized) .swiper-wrapper { gap: 24px; }
 }
 .home-page :is(.focus-card, .focus-civic-media) > img {
   position: absolute;
@@ -220,7 +223,7 @@
     block-size: 44px;
     min-height: 44px;
     padding: 0;
-    border-radius: var(--radius-control);
+    border-radius: 50%;
   }
   .carousel-block .hero-detail-label { display: none; }
   .carousel-block .hero-detail-icon { display: block; }
@@ -239,17 +242,13 @@
   }
 }
 .home-page .purpose-block .swiper { overflow: clip; }
-.home-page .purpose-block .swiper-slide { width: 86%; height: auto; }
-.home-page .purpose-block .swiper[data-navigation-direction] { cursor: none; }
-.home-page .purpose-block .swiper:not(.swiper-initialized) { overflow-x: auto; }
-.home-page .purpose-block .swiper:not(.swiper-initialized) .swiper-wrapper { gap: 16px; }
 
 /* Our purpose: three equal squares in a zigzag, left, right, left, with the title and text beside
    each one, on the other half of the row. The mark sits in the centre of its square and its
    movement stays inside it. The three marks are scaled to one size: each viewBox in
    content/home.html gives the resting shape the same corner-to-corner measure. */
 .purpose-rows { container-type: inline-size; display: grid; row-gap: clamp(16px, 3vw, 48px); list-style: none; padding-top: clamp(16px, 2vw, 32px); }
-.purpose-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 1.7vw, 24px); align-items: center; }
+.purpose-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 1.7vw, 24px); align-items: center; height: auto; }
 .purpose-figure { position: relative; justify-self: center; width: min(100%, 640px); aspect-ratio: 1; }
 .purpose-row .purpose-mark[data-mark] { padding: 0; background: none; pointer-events: none; }
 .purpose-row-copy { width: 100%; min-width: 0; max-width: 52ch; }
@@ -259,8 +258,14 @@
 .purpose-row-copy h3 { font-size: var(--fren-heading); font-weight: var(--weight-semibold); line-height: var(--fren-heading-leading); letter-spacing: var(--fren-heading-tracking); text-wrap: balance; }
 .purpose-row-copy p { margin-top: var(--gap-title-lead); font-size: var(--fren-body); line-height: var(--fren-body-leading); text-wrap: pretty; }
 @media (max-width: 767px) {
-  /* One column: the square, then its text. */
-  .purpose-rows { row-gap: 64px; }
-  .purpose-row { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  /* A Swiper gallery like the card rows, the next card showing at the right: each square with its text below it.
+     components/site-page.jsx runs Swiper on it at these widths only. */
+  .purpose-rows { display: flex; }
+  .purpose-row { width: min(100%, 28rem); grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 8px; }
+  .purpose-block .swiper[data-navigation-direction] { cursor: none; }
+  .purpose-block .swiper:not(.swiper-initialized) { overflow-x: auto; }
+  .purpose-block .swiper:not(.swiper-initialized) .purpose-rows { gap: 16px; }
   .purpose-row:nth-child(even) .purpose-figure, .purpose-row:nth-child(even) .purpose-row-copy { grid-column: auto; grid-row: auto; justify-self: start; }
+  /* Card titles step down from heading to title size, as on the focus cards. */
+  .home-page :is(.category-list-block h2, .purpose-row-copy h3) { font-size: var(--fren-title); letter-spacing: var(--fren-title-tracking); }
 }
