@@ -79,11 +79,15 @@
 }
 /* Each focus card keeps its photo readable: the photo sits dimmed on black with white text, as before.
    The theme color comes in two lighter ways: a tint laid over the photo that shifts its hue but not its
-   light and dark (color blending, at partial strength), and the tags, filled with the field color. */
+   light and dark (color blending, at partial strength), and the tags, filled with the field color.
+   The field is named on the card (data-field): the looping gallery reorders its slides, so a color
+   chosen by position would change as the row is swiped. */
 .focus-gallery .focus-card { --field: var(--color-field-1); --field-ink: var(--color-field-1-ink); isolation: isolate; }
-.focus-gallery .focus-card:nth-child(4n + 2) { --field: var(--color-field-2); --field-ink: var(--color-field-2-ink); }
-.focus-gallery .focus-card:nth-child(4n + 3) { --field: var(--color-field-3); --field-ink: var(--color-field-3-ink); }
-.focus-gallery .focus-card:nth-child(4n + 4) { --field: var(--color-field-4); --field-ink: var(--color-field-4-ink); }
+.focus-gallery .focus-card[data-field="2"] { --field: var(--color-field-2); --field-ink: var(--color-field-2-ink); }
+.focus-gallery .focus-card[data-field="3"] { --field: var(--color-field-3); --field-ink: var(--color-field-3-ink); }
+.focus-gallery .focus-card[data-field="4"] { --field: var(--color-field-4); --field-ink: var(--color-field-4-ink); }
+/* Five cards in a loop: the last sits beside the first, so it needs a color of its own. */
+.focus-gallery .focus-card[data-field="5"] { --field: var(--color-field-5); --field-ink: var(--color-field-5-ink); }
 .focus-gallery .focus-card::after { content: ""; position: absolute; inset: 0; background: var(--field); mix-blend-mode: color; opacity: .05; pointer-events: none; }
 @media (min-width: 640px) {
   :is(.focus-block .focus-gallery, .category-list-block .swiper):not(.swiper-initialized) .swiper-wrapper { gap: 24px; }

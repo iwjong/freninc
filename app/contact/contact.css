@@ -1,4 +1,4 @@
-.contact-page { max-width: 1200px; margin-inline: auto; padding-top: clamp(32px, 4vw, 64px); padding-bottom: 72px; }
+.contact-page { max-width: 1200px; margin-inline: auto; padding-top: clamp(32px, 4vw, 64px); padding-bottom: var(--fren-section-space); }
 .contact-layout { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: clamp(64px, 7vw, 104px); }
 .contact-intro { align-self: start; position: sticky; top: 120px; }
 .contact-intro h1 { font-size: var(--fren-display); line-height: var(--fren-heading-leading); letter-spacing: var(--fren-heading-tracking); }
@@ -61,7 +61,6 @@
  .contact-form-column { max-width: none; }
 }
 @media (max-width: 639px) {
- .contact-page { padding-bottom: var(--fren-section-space); }
  .contact-layout { gap: var(--fren-section-space); }
  .contact-intro h1,
  .contact-details h2 { font-size: var(--fren-title); }

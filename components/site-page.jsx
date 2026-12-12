@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { initContactForm } from "./contact-form";
+import "lenis/dist/lenis.css";
 
 export default function SitePage({ html }) {
   const root = useRef(null);
@@ -17,6 +18,45 @@ export default function SitePage({ html }) {
       cookie.hidden = true;
       try { localStorage.setItem("reference-cookie-dismissed", "true"); } catch {}
     });
+    // Images fade in when they arrive instead of popping in. The fade ends at the image's own opacity
+    // (the focus photos sit at .38), so only its start is given.
+    const settleImage = ({ target }) => {
+      if (target.tagName !== "IMG" || !target.style.opacity) return;
+      target.style.opacity = "";
+      target.animate({ opacity: 0, offset: 0 }, { duration: 500, easing: "ease-out" });
+    };
+    if (!reducedMotion) {
+      page.querySelectorAll('img[loading="lazy"]').forEach((image) => { if (!image.complete) image.style.opacity = "0"; });
+      // load and error do not bubble, so they are caught on the way down.
+      for (const event of ["load", "error"]) page.addEventListener(event, settleImage, { capture: true, signal: controller.signal });
+    }
+
+    // Sections that start below the fold rise into place the first time they are scrolled into view.
+    const revealObserver = reducedMotion ? null : new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        if (isIntersecting) {
+          revealObserver.unobserve(target);
+          if (!target.style.opacity) continue;
+          target.style.opacity = "";
+          target.animate([{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], { duration: 900, easing: "cubic-bezier(.22, 1, .36, 1)" });
+        } else if (boundingClientRect.top >= window.innerHeight) target.style.opacity = "0";
+        else revealObserver.unobserve(target);
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    // The project list is one long section, so there each project is revealed on its own.
+    // The legal pages are for reading and searching, so their clauses stay put.
+    page.querySelectorAll("main section, .project-item").forEach((block) => {
+      if (!block.querySelector(".project-item") && !block.closest(".legal-page")) revealObserver?.observe(block);
+    });
+
+    // Wheel and trackpad scrolling ease to a stop (Lenis). Touch keeps the device's own momentum scrolling.
+    let lenis;
+    if (!reducedMotion) {
+      import("lenis").then(({ default: Lenis }) => {
+        if (!controller.signal.aborted) lenis = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
+      }).catch((error) => console.error("Unable to start smooth scrolling", error));
+    }
+
     const carousels = [];
     const mouseNavigation = window.matchMedia("(hover: hover) and (pointer: fine)");
     const cardGalleries = ".about-team, .about-school-archive, .about-capabilities, .about-process, .focus-block, .category-list-block";
@@ -62,6 +102,8 @@ export default function SitePage({ html }) {
         breakpoints: purpose || cardGallery ? { 640: { spaceBetween: 24 } } : undefined,
         keyboard: { enabled: true, onlyInViewport: true },
         navigation: false,
+        // Images two slides either side of the view load ahead, so a swipe never arrives at an empty slide.
+        lazyPreloadPrevNext: 2,
       });
       element.tabIndex = 0;
       element.setAttribute("role", "region");
@@ -165,11 +207,13 @@ export default function SitePage({ html }) {
       menuButton.setAttribute("aria-expanded", "false");
       main.inert = footer.inert = cookie.inert = false;
       document.body.style.overflow = "";
+      lenis?.start();
       menuButton.focus({ preventScroll: true });
     };
     const openMenu = () => {
       main.inert = footer.inert = cookie.inert = true;
       document.body.style.overflow = "hidden";
+      lenis?.stop();
       menu.hidden = false;
       menuButton.classList.add("menu-open");
       menuButton.setAttribute("aria-expanded", "true");
@@ -265,6 +309,8 @@ export default function SitePage({ html }) {
       controller.abort();
       hideCursor();
       carouselObserver.disconnect();
+      revealObserver?.disconnect();
+      lenis?.destroy();
       purposeObserver.disconnect();
       stopPurposeMarks?.();
       schoolCardObserver?.disconnect();

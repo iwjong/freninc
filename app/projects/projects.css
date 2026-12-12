@@ -13,8 +13,8 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, .75fr);
   gap: clamp(32px, 5vw, 80px);
   align-items: baseline;
-  padding-top: 36px;
-  padding-bottom: clamp(48px, 5vw, 72px);
+  /* Clear of the header above; the space below is the section space every section has. */
+  padding-top: clamp(48px, 7vw, 112px);
 }
 .projects-intro h1 {
   max-width: 28ch;
@@ -23,7 +23,7 @@
   letter-spacing: var(--fren-heading-tracking);
 }
 .projects-intro-heading { min-width: 0; }
-.projects-page .projects-intro-copy p { max-width: 38ch; }
+.projects-intro-copy .cta-link { margin-top: 24px; }
 .projects-page :is(.projects-intro-copy, .projects-section-copy, .project-description) p {
   max-width: 60ch;
   font-size: var(--fren-body);
@@ -58,7 +58,6 @@
   align-items: center;
   justify-content: center;
   font-size: var(--fren-label);
-  line-height: 1.4;
   letter-spacing: normal;
 }
 .projects-page .project-details {
@@ -105,11 +104,10 @@
 @media (max-width: 767px) {
   .projects-page .projects-intro,
   .projects-page .project-details { grid-template-columns: minmax(0, 1fr); }
-  .projects-page .projects-intro { padding-top: 24px; }
   .projects-page .project-heading { gap: 12px; }
 }
 @media (max-width: 639px) {
-  .projects-page .projects-intro { padding-bottom: var(--fren-section-space); }
+  .projects-intro-copy .cta-link { margin-top: 20px; }
   .projects-page .project-theme,
   :is(#fren-park, #telfair-childrens-art-museum, #telfair-impressionism) .project-description p { text-wrap: balance; }
   :is(#telfair-childrens-art-museum, #quiet-grove) .media-image {

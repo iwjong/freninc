@@ -26,6 +26,9 @@
   --color-field-4: var(--palette-yellow);
   --color-field-4-ink: var(--color-ink);
   --color-field-4-line: var(--palette-yellow-line);
+  /* Field 2 turned over, for a fifth card in a row of fields. */
+  --color-field-5: var(--palette-peach);
+  --color-field-5-ink: var(--palette-slate);
   --color-background: #000;
   --color-surface: #181818;
   --color-surface-raised: #262626;
@@ -66,7 +69,8 @@
   /* Söhne Halbfett closes up slightly as it gets larger. */
   --fren-heading-tracking: -.015em;
   --fren-title-tracking: -.01em;
-  --fren-section-space: clamp(56px, 6vw, 88px);
+  /* One value for every width: 120px on phones and tablets, growing to 176px on wide screens. */
+  --fren-section-space: clamp(120px, 11vw, 176px);
   /* Spacing steps: a title and its lead sit close, then the content they introduce. */
   --gap-subtitle-body: 8px;
   --gap-title-lead: 12px;
@@ -2394,8 +2398,6 @@ label:has(.reference-radio:focus-visible) { outline: 2px solid #fff; outline-off
   /* Phones use two sizes only: 16px for titles, 14px for body text. */
   :root {
     --fren-mobile-card-peek: 24px;
-    /* Sections sit more than twice as far apart as the 56px they had. */
-    --fren-section-space: 120px;
     --fren-display: 16px;
     --fren-statement: 16px;
     --fren-heading: 16px;
