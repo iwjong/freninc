@@ -100,7 +100,11 @@ export const projects: Project[] = [
     client: "Studer Family Children's Hospital, Ascension Sacred Heart",
     service: "Experience design, storytelling, environmental graphics, AR",
     year: "2020",
-    media: numbered("sfch-picu-pacu-family", 21),
+    media: [
+      ...numbered("sfch-picu-pacu-family", 11),
+      "/assets/projects/sfch-picu-pacu-family/thumbnail.jpg",
+      ...Array.from({ length: 10 }, (_, index) => `/assets/projects/sfch-picu-pacu-family/gallery-${index + 12}.jpg`),
+    ],
   },
   {
     id: "uva-therapeutic-playroom",
