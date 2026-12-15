@@ -215,7 +215,6 @@
     font-size: var(--fren-label);
     line-height: 1.4;
   }
-  .home-page .carousel-block .caption > span { display: inline; }
   .home-page .carousel-block .hero-detail {
     position: relative;
     inset: auto;

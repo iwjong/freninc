@@ -79,22 +79,11 @@
 .projects-page .project-images { margin-top: 0; }
 /* Every slide frame is 4:3 or 3:4 (see render-projects.js). The image fills the frame and is cropped around its center. */
 .projects-page .project-images :is(.media-image img, .media-video) { object-fit: cover; }
-/* Drawings and annotated views lose their labels when cropped. They are shown whole instead. */
-/* These frames match the image ground, so the image and its frame read as one. */
+/* Drawings and annotated views lose their labels when cropped. They are shown whole instead, on the footer gray, so the edge of each image shows. */
 .projects-page .project-images .media-image:has(img:is([src$="/quiet-grove/gallery-02.jpg"], [src$="/quiet-grove/gallery-03.jpg"], [src$="/quiet-grove/gallery-04.jpg"], [src$="/fren-park/gallery-1.jpg"], [src$="/world-outreach-church/gallery-1.jpg"], [src$="/world-outreach-church/gallery-7.jpg"])) img { object-fit: contain; }
-.projects-page .media-image:has(img[src$="/quiet-grove/gallery-03.jpg"]) { background: #07141c; }
-.projects-page .media-image:has(img[src$="/quiet-grove/gallery-04.jpg"]) { background: #03151f; }
-.projects-page .media-image:has(img[src$="/world-outreach-church/gallery-7.jpg"]) { background: #0a0b0f; }
-/* These frames are a step away from the image ground, so the edge of the image shows: light gray behind a white ground, dark gray behind a black one. */
-.projects-page .media-image:has(img[src$="/fren-park/gallery-1.jpg"]) { background: #e6e6e6; }
-.projects-page .media-image:has(img:is([src$="/world-outreach-church/gallery-1.jpg"], [src$="/quiet-grove/gallery-02.jpg"])) { background: var(--color-surface); }
+.projects-page .project-images .media-image:has(img:is([src$="/quiet-grove/gallery-02.jpg"], [src$="/quiet-grove/gallery-03.jpg"], [src$="/quiet-grove/gallery-04.jpg"], [src$="/fren-park/gallery-1.jpg"], [src$="/world-outreach-church/gallery-1.jpg"], [src$="/world-outreach-church/gallery-7.jpg"])) { background: var(--color-footer); }
 /* The title sits at the left edge of this image, so the crop keeps the left side. */
 .projects-page img[src$="/world-outreach-church/gallery-5.jpg"] { object-position: left center; }
-/* These images have a black ground, so on the black page their edges disappear and they look cropped. A hairline shows where each one ends. */
-:is(
-  #world-outreach-church .swiper-slide:has(img[src$="/gallery-1.jpg"]),
-  #quiet-grove .swiper-slide:has(img[src$="/gallery-01.jpg"], img[src$="/gallery-02.jpg"])
-) .media-image::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--color-border-light); border-radius: var(--radius-media); pointer-events: none; }
 /* The file has a one-pixel light column on its left and right edges. Enlarging the image slightly inside its frame crops them away. */
 #world-outreach-church .media-image:has(img[src$="/gallery-5.jpg"]) { overflow: clip; }
 #world-outreach-church img[src$="/gallery-5.jpg"] { scale: 1.008; }
