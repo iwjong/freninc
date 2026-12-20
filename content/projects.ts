@@ -66,7 +66,7 @@ export const projects: Project[] = [
     id: "uva-wayfinding",
     title: "Pediatric wayfinding",
     theme: "River, plains, forest and mountain",
-    summary: "At UVA Health Children's, river, plains, forest and mountain zones help families navigate the Battle Building's seventh floor. We connected signs, graphics and interactive media through these landscapes, with room to extend the system as the hospital grows.",
+    summary: "At UVA Health Children's, four landscapes from the Lewis and Clark expedition mark the floors of the Battle Building and the entrances to inpatient units on the main hospital's seventh floor. A fox in a blue forest points the way to 7 North. A bear with a butterfly on its nose welcomes families to pediatric intensive care.",
     client: "UVA Health Children's",
     service: "Experience design, storytelling, environmental graphics",
     year: "2021 - 2023",
@@ -101,9 +101,8 @@ export const projects: Project[] = [
     service: "Experience design, storytelling, environmental graphics, AR",
     year: "2020",
     media: [
-      ...numbered("sfch-picu-pacu-family", 11),
+      ...numbered("sfch-picu-pacu-family", 23),
       "/assets/projects/sfch-picu-pacu-family/thumbnail.jpg",
-      ...Array.from({ length: 10 }, (_, index) => `/assets/projects/sfch-picu-pacu-family/gallery-${index + 12}.jpg`),
     ],
   },
   {

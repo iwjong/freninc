@@ -37,6 +37,7 @@
 .about-page .about-section-heading { margin-bottom: var(--gap-head-content); }
 .about-page .about-section-heading h2 { font-size: var(--about-heading); line-height: var(--fren-heading-leading); letter-spacing: var(--fren-heading-tracking); }
 .about-page .about-section-heading > p { max-width: 60ch; margin-top: var(--gap-title-lead); line-height: var(--fren-body-leading); }
+.about-page .about-section-heading .cta-link { margin-top: 24px; }
 .about-page .cta-link, .about-page button, .about-page summary { -webkit-tap-highlight-color: transparent; }
 .about-page .cta-link { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .about-page :is(a, button, summary):focus-visible { outline: 2px solid var(--color-text); outline-offset: 5px; }

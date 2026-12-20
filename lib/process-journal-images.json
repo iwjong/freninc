@@ -1,0 +1,939 @@
+{
+  "process-children-at-play": {
+    "src": "/assets/about/process/cards/Children exploring colorful digital worlds.jpg",
+    "width": 1448,
+    "height": 1086,
+    "ground": "plate"
+  },
+  "process-maritime-plan": {
+    "src": "/assets/about/process/cards/Cinematic maritime exhibition plan.jpg",
+    "width": 1492,
+    "height": 1054,
+    "ground": "plate"
+  },
+  "telfair-maritime-tide-pool": {
+    "src": "/assets/projects/tcam-maritime/gallery-12.jpg",
+    "width": 1672,
+    "height": 941,
+    "ground": "plate"
+  },
+  "process-studio-lighting": {
+    "src": "/assets/about/process/cards/Cinematic studio lighting test collage.jpg",
+    "width": 1559,
+    "height": 1009,
+    "ground": "plate"
+  },
+  "process-grid-check": {
+    "src": "/assets/about/process/cards/Luminous Grid Exhibition Corridor.jpg",
+    "width": 1448,
+    "height": 1086,
+    "ground": "plate"
+  },
+  "hca-garden-site-plan": {
+    "width": 3936,
+    "height": 2088,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "telfair-sailor-character-sketch": {
+    "width": 2160,
+    "height": 3840,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-animal-studies-river": {
+    "width": 3019,
+    "height": 2269,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-animal-studies-land": {
+    "width": 3070,
+    "height": 2322,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "studer-ar-patient-room-sketch": {
+    "width": 4133,
+    "height": 2950,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "hca-garden-render-night": {
+    "width": 3576,
+    "height": 2160,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-render-parking-view": {
+    "width": 3564,
+    "height": 2160,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-memorial-health-entrance": {
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "observation-unit-lighthouse-mural-sketch": {
+    "width": 3600,
+    "height": 1800,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "studer-shoreline-mural-entrance": {
+    "width": 4213,
+    "height": 3000,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "studer-shoreline-mural-playroom": {
+    "width": 4975,
+    "height": 3000,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "observation-unit-lighthouse-mural-proof": {
+    "width": 4800,
+    "height": 2433,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "telfair-gallery-render-projections": {
+    "width": 1847,
+    "height": 1039,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "telfair-gallery-floor-plan": {
+    "width": 1766,
+    "height": 1363,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "telfair-gallery-axonometric": {
+    "width": 3256,
+    "height": 2180,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "telfair-gallery-render-interior": {
+    "width": 3730,
+    "height": 1733,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "studer-submarine-story-overview": {
+    "width": 2284,
+    "height": 1513,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "method-service-design-diagram": {
+    "width": 1825,
+    "height": 735,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-wayfinding-identity-board": {
+    "width": 2821,
+    "height": 924,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-wayfinding-concept-diagram": {
+    "width": 2336,
+    "height": 1220,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-wayfinding-icon-refinement": {
+    "width": 2020,
+    "height": 1248,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-wayfinding-sign-anatomy": {
+    "width": 1933,
+    "height": 1657,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-signs-picu-mountains": {
+    "width": 2611,
+    "height": 1954,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-signs-7-north-forest": {
+    "width": 2610,
+    "height": 1954,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-signs-7-central-plains": {
+    "width": 2605,
+    "height": 1953,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-signs-nicu-river": {
+    "width": 2610,
+    "height": 1954,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-route-diagram": {
+    "width": 3050,
+    "height": 1256,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-wayfinding-seventh-floor-zones": {
+    "width": 1152,
+    "height": 1631,
+    "widths": [
+      640,
+      1024
+    ],
+    "ground": "white"
+  },
+  "studer-ocean-zones-palettes": {
+    "width": 2602,
+    "height": 1429,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "studer-sea-creature-illustrations": {
+    "width": 2611,
+    "height": 1462,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "studer-submarine-wall-elevation": {
+    "width": 2607,
+    "height": 1474,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "observation-unit-theme-overview": {
+    "width": 2346,
+    "height": 1704,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "studer-picu-pacu-plan": {
+    "width": 2299,
+    "height": 1445,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "studer-palettes-and-mascot": {
+    "width": 2593,
+    "height": 1325,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "studer-corridor-mural-perspective": {
+    "width": 2535,
+    "height": 1452,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "studer-reef-fish-illustrations": {
+    "width": 3025,
+    "height": 1700,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-site-detail": {
+    "width": 2623,
+    "height": 1539,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "telfair-brand-logo-grid": {
+    "width": 2362,
+    "height": 1812,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "telfair-brand-logo": {
+    "width": 1944,
+    "height": 1419,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "telfair-brand-color": {
+    "width": 1944,
+    "height": 1475,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "telfair-brand-photography": {
+    "width": 1943,
+    "height": 1493,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-axonometric": {
+    "width": 1216,
+    "height": 1242,
+    "widths": [
+      640,
+      1024,
+      1216
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-tree-fabrication": {
+    "width": 1886,
+    "height": 1479,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-tree-illustration-library": {
+    "width": 1762,
+    "height": 1453,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-plant-research-table": {
+    "width": 1751,
+    "height": 1112,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-young-clark-character": {
+    "width": 1781,
+    "height": 960,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "hca-garden-construction-conduit": {
+    "width": 1903,
+    "height": 1062,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-construction-crew": {
+    "width": 1909,
+    "height": 1057,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-construction-concrete-pour": {
+    "width": 1911,
+    "height": 1065,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-construction-finished-pad": {
+    "width": 1911,
+    "height": 1066,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-mural-projection-areas": {
+    "width": 3472,
+    "height": 2676,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-animal-ink-studies": {
+    "width": 1496,
+    "height": 1456,
+    "widths": [
+      640,
+      1024,
+      1496
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-explorer-map": {
+    "width": 2608,
+    "height": 2014,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-species-sheet": {
+    "width": 2610,
+    "height": 2014,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-interaction-model": {
+    "width": 3344,
+    "height": 2354,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-lighting-schedule": {
+    "width": 2457,
+    "height": 1561,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-tree-installation": {
+    "width": 3458,
+    "height": 2700,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-projection-test": {
+    "width": 1960,
+    "height": 2698,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-mural-sign-elevation": {
+    "width": 3200,
+    "height": 2092,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "studer-ar-app-angelfish": {
+    "width": 3740,
+    "height": 2810,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "studer-ar-app-shipwreck": {
+    "width": 3744,
+    "height": 2810,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-planting-plan": {
+    "width": 4676,
+    "height": 2486,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "hca-garden-boat-structure-drawings": {
+    "width": 4649,
+    "height": 2664,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "hca-garden-boat-structure-cad": {
+    "width": 4198,
+    "height": 2368,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "telfair-gallery-section": {
+    "width": 4902,
+    "height": 2397,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-blueprint-plan": {
+    "width": 3202,
+    "height": 2490,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-elevator-wall-installed": {
+    "width": 849,
+    "height": 637,
+    "widths": [
+      640,
+      849
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-render-collage": {
+    "width": 1600,
+    "height": 689,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "observation-unit-mural-locations-plan": {
+    "width": 1600,
+    "height": 1197,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "studer-undersea-postcards": {
+    "width": 1600,
+    "height": 1088,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-bench-shelf-drawings": {
+    "width": 1600,
+    "height": 1004,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-playroom-process-collage": {
+    "width": 1600,
+    "height": 1199,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-wayfinding-floor-plan-icons": {
+    "width": 1600,
+    "height": 700,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "hca-garden-construction-trench": {
+    "width": 1909,
+    "height": 1063,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-construction-base": {
+    "width": 1906,
+    "height": 1069,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-construction-pad-post": {
+    "width": 1908,
+    "height": 1068,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "hca-garden-boat-plan-elevations": {
+    "width": 2479,
+    "height": 1519,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "hca-memorial-health-building": {
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "studer-corridor-reef-perspective": {
+    "width": 2389,
+    "height": 1481,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "telfair-gallery-render-atrium": {
+    "width": 1872,
+    "height": 709,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-mural-page": {
+    "width": 3251,
+    "height": 2682,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-wayfinding-mountain-mural-signs": {
+    "width": 1143,
+    "height": 732,
+    "widths": [
+      640,
+      1024
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-study-river": {
+    "width": 2100,
+    "height": 1500,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-study-plains": {
+    "width": 2100,
+    "height": 1500,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-study-forest": {
+    "width": 2100,
+    "height": 1500,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-study-mountains": {
+    "width": 3300,
+    "height": 2550,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-icon-key": {
+    "width": 1648,
+    "height": 1784,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "white"
+  },
+  "uva-wayfinding-picu-doors": {
+    "width": 1448,
+    "height": 1086,
+    "widths": [
+      640,
+      1024,
+      1448
+    ],
+    "ground": "plate"
+  },
+  "uva-wayfinding-west-entrance": {
+    "width": 1448,
+    "height": 1086,
+    "widths": [
+      640,
+      1024,
+      1448
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-4250-packing-game": {
+    "width": 4032,
+    "height": 3024,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  },
+  "uva-playroom-4250-mural-test": {
+    "width": 4032,
+    "height": 2250,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ground": "plate"
+  }
+}

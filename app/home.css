@@ -50,6 +50,36 @@
 .home-page .category-list-image { margin-bottom: var(--gap-media-text); }
 .home-page .category-list-image .category-list-image { margin-bottom: 0; }
 .home-page .category-list-desc { margin-bottom: 20px; }
+
+/* Keep the journal feature centered, with the copy vertically centered beside the collage. */
+.home-process-feature {
+  position: relative;
+  display: grid;
+  width: min(86%, 75rem);
+  margin-inline: auto;
+}
+.home-process-feature .copy-lead { max-width: 45ch; margin-bottom: 20px; }
+/* One keyboard stop; the image is in the same link's hit area. */
+.home-process-feature .cta-small::after { content: ""; position: absolute; inset: 0; }
+.home-process-media { overflow: clip; background: var(--color-background); }
+.home-process-media img { display: block; width: 100%; height: auto; }
+@media (min-width: 768px) {
+  .home-process-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: clamp(16px, 1.7vw, 24px);
+  }
+  .home-process-feature h2 { grid-area: 2 / 1; }
+  .home-process-feature .copy-lead { grid-area: 3 / 1; }
+  .home-process-feature .cta-small { grid-area: 4 / 1; justify-self: start; }
+  .home-process-media { grid-area: 1 / 2 / -1; align-self: center; }
+}
+@media (max-width: 767px) {
+  .home-process-feature { width: min(92%, 32rem); grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .home-process-media { margin-block: var(--gap-head-content) var(--gap-media-text); }
+  .home-process-feature .copy-lead { margin-top: 0; }
+}
+
 /* About, Projects, In progress: a swipeable row like the focus cards; from 1024px the three fit side by side and the row locks.
    Below that the cards are wide enough that the third starts out of view, which the loop needs. */
 .category-list-block .swiper-slide { display: flex; flex-direction: column; width: min(100%, clamp(28rem, 48vw, 37.333rem)); height: auto; }
