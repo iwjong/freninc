@@ -1,6 +1,7 @@
 import SitePage from "../../components/site-page";
 import { studioEmail } from "../../lib/inquiry";
 import { readPage } from "../../lib/read-page";
+import "../split-page.css";
 import "./contact.css";
 
 export const metadata = {

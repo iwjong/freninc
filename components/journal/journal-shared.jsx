@@ -14,24 +14,20 @@ function span(ids) {
   return first === last ? String(first) : `${first}–${last}`;
 }
 export const years = {
-  uva: span(["uva-therapeutic-playroom", "uva-wayfinding", "uva-experience-design"]),
-  studer: span(["sfch-picu-pacu-family", "sfch-oncology", "ash-observation-unit"]),
   studerIntensive: span(["sfch-picu-pacu-family"]),
   observation: span(["ash-observation-unit"]),
-  hca: span(["hca-healing-garden"]),
-  telfair: span(["telfair-impressionism", "telfair-childrens-art-museum"]),
   telfairMaritime: span(["telfair-childrens-art-museum"]),
-  grove: span(["quiet-grove"]),
 };
 
 export const sections = [
-  { id: "aim", title: "A clearing in the forest", short: "The painted lake" },
-  { id: "uva", title: "Two maps of the same room", short: "UVA Health Children’s", client: "UVA Health Children’s" },
-  { id: "studer", title: "A dive that lasts 45 minutes", short: "Studer and Ascension", client: "Studer Family Children’s Hospital and Ascension Sacred Heart Pensacola" },
-  { id: "hca", title: "A boat you can see from the corridor", short: "HCA Memorial Health", client: "HCA Memorial Health, Savannah" },
-  { id: "telfair", title: "What stays when the art changes?", short: "Telfair Museums", client: "Telfair Children’s Art Museum" },
-  { id: "findings", title: "FREN’s project history", short: "Project history" },
-  { id: "reading", title: "Notes and further reading", short: "Further reading" },
+  { id: "storytelling", method: "Storytelling", title: "What might someone do here?" },
+  { id: "spatial-design", method: "Spatial design", title: "What does a floor plan look like at eye level?" },
+  { id: "lighting", method: "Lighting & controls", title: "How should the light change over a day?" },
+  { id: "wayfinding", method: "Wayfinding", title: "What can you spot from down the hall?" },
+  { id: "interaction", method: "Interaction design", title: "Who sets the pace?" },
+  { id: "inclusion", method: "Inclusive design", title: "How many ways can you take part?" },
+  { id: "identity", method: "Visual identity", title: "What stays familiar when the content changes?" },
+  { id: "collaboration", method: "Collaboration", title: "Whose ideas shape the work?" },
 ];
 
 // Keep the original figure anchors stable even when the story changes order.
@@ -52,12 +48,13 @@ export const F = {
   hcaBuild: 18,
   telfairIdentity: 19,
   telfairDrawings: 20,
-  timeline: 21,
   uvaWayStudies: 22,
   uvaWayDoors: 23,
   uvaRoom4250: 24,
   uvaLighting: 26,
   telfairMaritime: 27,
+  telfairCharacters: 28,
+  uvaWayGuidelines: 29,
 };
 
 for (const key of Object.keys(galleries)) {
@@ -68,7 +65,7 @@ export function SectionHeading({ id }) {
   const section = sections.find((item) => item.id === id);
   return (
     <h2 id={id}>
-      {section.client && <span className="j-kicker">{section.client} · {years[id]}</span>}
+      <span className="j-kicker">{section.method}</span>
       {section.title}
     </h2>
   );
@@ -77,7 +74,7 @@ export function SectionHeading({ id }) {
 export function ProjectLinks({ ids }) {
   return (
     <div className="j-projects">
-      <span>Explore the work</span>
+      <span>{ids.length === 1 ? "Project example" : "Project examples"}</span>
       {ids.map((id) => {
         const project = projects.find((item) => item.id === id);
         if (!project) throw new Error(`Unknown project id: ${id}`);

@@ -1,0 +1,16 @@
+.split-page { max-width: 1200px; margin-inline: auto; padding-top: clamp(32px, 4vw, 64px); padding-bottom: var(--fren-section-space); }
+.split-layout { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: clamp(64px, 7vw, 104px); }
+.split-intro { align-self: start; position: sticky; top: 120px; }
+.split-intro h1 { font-size: var(--fren-display); line-height: var(--fren-heading-leading); letter-spacing: var(--fren-heading-tracking); }
+.split-intro > p { max-width: 39ch; margin-top: 16px; font-size: var(--fren-body); line-height: var(--fren-body-leading); }
+.split-content { min-width: 0; max-width: 720px; }
+@media (max-width: 1023px) {
+  .split-layout { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .split-intro { position: static; }
+  .split-intro h1 { text-wrap: balance; }
+  .split-content { max-width: none; }
+}
+@media (max-width: 639px) {
+  .split-layout { gap: var(--fren-section-space); }
+  .split-intro h1 { font-size: var(--fren-title); }
+}

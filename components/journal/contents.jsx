@@ -25,13 +25,13 @@ export default function Contents({ sections }) {
   }, [sections]);
 
   return (
-    <nav className="j-contents" aria-label="Contents">
-      <p className="j-contents-title">In this journal</p>
+    <nav className="j-contents" aria-labelledby="methods-title">
+      <p className="j-contents-title" id="methods-title">Our design methods</p>
       <ol>
         {sections.map((section) => (
           <li key={section.id}>
             <a href={`#${section.id}`} aria-current={current === section.id ? "location" : undefined}>
-              {section.short ?? section.title}
+              {section.method}
             </a>
           </li>
         ))}

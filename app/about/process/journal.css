@@ -1,82 +1,52 @@
-/* Design journal: a white, colorless page set apart from the rest of the site.
-   The page uses black, white and neutral grays only, so the project images are the only color on it.
-   Every rule is scoped to .journal, because Next keeps a route's stylesheet loaded after navigation. */
-
-body:has(.journal) { background: #fff; color: #141414; }
-html:has(.journal) { color-scheme: light; scroll-padding-top: 24px; }
+/* The site frame shares the journal's white paper and neutral ink. */
+html:has(.journal) { color-scheme: light; scroll-padding-top: max(100px, 3.65vw + 54px); }
+body:has(.journal) {
+  --color-background: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-ink);
+  --color-footer: #f5f5f5;
+  --color-surface-raised: #e6e6e6;
+}
+body:has(.journal) .site-header { color: var(--color-body); }
+body:has(.journal) .site-header .logo { filter: invert(1); }
+body:has(.journal) .menu-button .line { background: var(--color-ink); }
+body:has(.journal) .site-header a[aria-current="page"] { font-weight: var(--weight-semibold); }
+body:has(.journal) .cta-primary,
+body:has(.journal) :is(.cta-large, .cta-small):not(:disabled):hover {
+  color: var(--color-paper);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+body:has(.journal) .cta-primary:not(:disabled):hover { background: var(--color-body); border-color: var(--color-body); }
+body:has(.journal) .footer-subscribe { --color-border: #ccc; }
+body:has(.journal) .cookie-bar { --color-background: var(--color-ink); background: var(--color-footer); }
 
 .journal {
-  /* Ink on white. Contrast: ink 18.4, ink-2 8.9, ink-3 5.3. */
-  --j-paper: #fff;
-  --j-ink: #141414;
-  --j-ink-2: #4a4a4a;
+  --j-paper: var(--color-paper);
+  --j-ink: var(--color-ink);
+  --j-ink-2: var(--color-body);
   --j-ink-3: #6b6b6b;
   --j-rule: #dadada;
-  --j-serif: var(--journal-serif), "Times New Roman", Times, serif;
   --j-sans: var(--font-sans);
-  /* The text column is 618 in a page of 1000. Galleries use the full page and run off its right edge. */
-  --j-text: 618px;
-  --j-wide: 1000px;
-  --j-page: 1000px;
-  --j-gutter: 20px;
   --j-image-height: min(46vw, 200px);
-  --j-caption-size: .875rem;
-  /* Heading sizes step by 1.272. */
-  --j-step-1: 1.272rem;
-  --j-step-2: 1.618rem;
-  --j-step-3: 2.058rem;
-  min-height: 100dvh;
-  padding-inline: var(--j-gutter);
-  background: var(--j-paper);
-  color: var(--j-ink);
-  font-family: var(--j-sans);
-  font-size: 1rem;
-  line-height: 1.5;
-  /* A gallery row runs past the right edge of the page; nothing may scroll the page sideways. */
-  overflow-x: clip;
+  --j-caption-size: var(--fren-label);
+  color: var(--j-ink-2);
 }
 .journal section { padding-bottom: 0; }
-/* The site sets a paragraph color with :where(p); paragraphs here take the color of their block. */
-.journal :where(p) { color: inherit; }
-/* The site sets links in the sans family; in running text a reference keeps the family of its sentence. */
-.journal .j-flow :is(p, li, dd, blockquote) a:not(.j-button) { font-family: inherit; }
-.journal a:focus-visible,
-.journal button:focus-visible,
-.journal summary:focus-visible { outline: 2px solid var(--j-ink); outline-offset: 3px; }
+.journal :is(h1, h2, h3, summary, th) { color: var(--j-ink); }
+.journal h1 { text-wrap: balance; }
 .journal .swiper:focus-visible { outline: 2px solid var(--j-ink); outline-offset: -2px; }
 .journal ::selection { background: var(--j-ink); color: var(--j-paper); }
-
-.journal > header,
-.journal > main,
-.journal > footer { max-width: var(--j-page); margin-inline: auto; }
-
-.j-skip { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; z-index: 10; padding: 10px 14px; background: var(--j-ink); color: var(--j-paper); font-size: .875rem; font-weight: 500; }
-.j-skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* Masthead */
-.j-masthead { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; min-height: 64px; }
-.j-masthead-logo { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; }
-.j-masthead-logo img { display: block; width: auto; height: 30px; filter: invert(1); }
-.j-masthead-back { display: inline-flex; align-items: center; justify-self: end; min-height: 44px; font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
-
-/* Opening spread */
-.j-head { display: grid; align-items: center; gap: 28px; padding-top: clamp(36px, 4vw, 64px); }
-.journal h1 { max-width: 17ch; font-family: var(--j-serif); font-size: clamp(2.5rem, 5.1vw, 4.5rem); font-weight: 400; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
-.j-dek { max-width: 38ch; margin-top: 22px; color: var(--j-ink-2); font-family: var(--j-serif); font-size: clamp(1.25rem, 1.75vw, 1.55rem); line-height: 1.4; text-wrap: balance; }
-.j-cover { min-width: 0; max-width: 600px; }
-.j-cover .j-img { height: auto; }
-@media (min-width: 840px) {
-  .j-head { grid-template-columns: 1fr 1.1fr; gap: 5%; }
-  .j-cover { max-width: none; }
-}
+.j-cover { margin-block: var(--gap-head-content); }
+.j-cover .j-img { height: auto; border-radius: var(--radius-media); }
 
 /* Figures. A drawing on white carries no frame and sits straight on the page. An image with its own ground gets a hairline. */
 .journal figcaption,
 .j-slide-text,
 .j-chart-subtitle { color: var(--j-ink-2); font-size: var(--j-caption-size); line-height: 1.5; text-wrap: pretty; }
-.journal figcaption { max-width: var(--j-text); margin-top: 12px; }
+.journal figcaption { margin-top: 12px; }
 .j-figure { margin: 40px 0; }
-.j-figure--text { max-width: var(--j-text); }
+.j-figure > .j-img { height: auto; }
 .j-figure--narrow { max-width: 382px; }
 .j-figure--wide { clear: both; }
 .j-figure > figcaption:first-child { margin: 0 0 14px; }
@@ -91,27 +61,26 @@ html:has(.journal) { color-scheme: light; scroll-padding-top: 24px; }
 .j-figure--pair .j-plate:first-child .j-img { object-position: 85% center; }
 
 /* Galleries. One figure made of several images in a row that moves sideways, as on the project pages of the site.
-   The caption sits above, the two buttons beside it, and the row runs off the right edge of the page. */
-.j-gallery { --j-image-height: min(50vw, 216px); --j-slide-max: calc(100vw - var(--j-gutter) - 48px); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; margin: 44px 0; clear: both; }
+   The caption sits above, the two buttons beside it, and phones show a preview at the right edge. */
+.j-gallery { --j-image-height: min(50vw, 216px); --j-slide-max: calc(100cqw - 48px); container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; margin: 44px 0; clear: both; }
 .j-gallery figcaption { grid-column: 1; margin-top: 0; }
 .j-gallery-count { color: var(--j-ink-3); white-space: nowrap; }
 .j-gallery-count::before { content: "· "; }
 .j-gallery-nav { grid-column: 2; display: none; gap: 8px; }
 .j-gallery-nav:not(.is-ready) { visibility: hidden; }
-/* Shape rule for the page: controls you press and the numbers that mark an image are round. Images, tables and text buttons keep square corners. */
 .j-gallery-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--j-ink); border-radius: 50%; background: var(--j-paper); color: var(--j-ink); cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
 .j-gallery-button--previous svg { transform: rotate(180deg); }
 .j-gallery-button:disabled { border-color: var(--j-rule); cursor: default; }
 .j-gallery-button:disabled svg { opacity: .3; }
 .j-gallery-button:active:not(:disabled) { transform: translateY(1px); }
-/* Padding leaves room after the last slide without adding a scroll step when the whole row fits. */
-.j-gallery .j-gallery-track { grid-column: 1 / -1; min-width: 0; padding-inline-end: var(--j-gutter); margin-block: 14px 0; margin-inline: 0 calc(-1 * max(var(--j-gutter), (100vw - var(--j-page)) / 2)); }
+.j-gallery .j-gallery-track { grid-column: 1 / -1; min-width: 0; margin: 14px 0 0; }
 /* Before the slider starts, and without script, the row scrolls on its own. The gap matches the slider's spacing. */
 .j-gallery .j-gallery-track:not(.swiper-initialized) { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .j-gallery .j-gallery-track:not(.swiper-initialized) .swiper-wrapper { gap: 16px; }
 @media (scripting: none) {
   .j-gallery .j-gallery-track:not(.swiper-initialized) { padding-bottom: 8px; scrollbar-width: auto; }
 }
+/* Keep every caption and legend in the flex row so its tallest slide sets a stable height. */
 .j-gallery .j-slide { width: min(var(--j-slide-max), max(200px, calc(var(--j-image-height) * var(--ar)))); height: auto; }
 .j-slide-media { position: relative; width: min(100%, calc(var(--j-image-height) * var(--ar))); }
 /* Follow the artwork inside the frame, including wide diagrams with space above and below. */
@@ -123,55 +92,39 @@ html:has(.journal) { color-scheme: light; scroll-padding-top: 24px; }
 .j-slide-note { margin-top: 4px; }
 .j-slide-legend { display: grid; gap: 6px; margin-top: 10px; }
 .j-slide-legend li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; }
-.j-gallery-bar { grid-column: 1 / -1; height: 2px; margin-top: 18px; background: var(--j-rule); }
+.j-gallery-bar { grid-column: 1 / -1; background-color: var(--j-rule); color: var(--j-ink); }
 .j-gallery-bar:not(.is-ready) { visibility: hidden; }
-.j-gallery-bar span { display: block; height: 100%; background: var(--j-ink); transform: scaleX(.08); transform-origin: 0 50%; transition: transform .3s ease-out; }
 
-/* Body: contents, then the journal */
-.j-body { margin-top: 56px; }
-.j-contents { padding-bottom: 20px; border-bottom: 1px solid var(--j-rule); }
-.j-contents-title { font-size: .875rem; font-weight: 600; line-height: 1.4; }
-.j-contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; column-gap: 24px; }
-.j-contents a { display: flex; gap: 10px; align-items: baseline; min-height: 44px; padding-block: 11px; color: var(--j-ink-2); font-size: .875rem; line-height: 1.4; }
-.j-contents a[aria-current] { color: var(--j-ink); font-weight: 600; }
-
-.j-flow > section { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--j-ink); }
-.j-flow > section:first-child { margin-top: 40px; }
-.j-flow > section::after { content: ""; display: block; clear: both; }
-.journal .j-flow h2 { max-width: var(--j-text); scroll-margin-top: 24px; font-family: var(--j-serif); font-size: clamp(var(--j-step-2), 1.3rem + 1.4vw, var(--j-step-3)); font-weight: 400; line-height: 1.15; letter-spacing: -.012em; text-wrap: balance; }
-.journal .j-flow h3 { max-width: var(--j-text); margin-top: 56px; scroll-margin-top: 24px; font-family: var(--j-serif); font-size: clamp(var(--j-step-1), 1.1rem + .8vw, var(--j-step-2)); font-weight: 400; line-height: 1.2; letter-spacing: -.008em; text-wrap: balance; }
-.j-kicker { display: block; margin-bottom: 12px; font: 500 .875rem/1.45 var(--j-sans); letter-spacing: 0; color: var(--j-ink-2); }
-.j-flow section > p { max-width: var(--j-text); margin-top: 1.05em; font-family: var(--j-serif); font-size: 1.125rem; line-height: 1.62; text-wrap: pretty; }
-.j-flow h2 + p { margin-top: 20px; }
-.j-flow h3 + p { margin-top: 14px; }
-.j-flow cite { font-style: italic; }
+/* The chapter list follows the Contact introduction and stays beside the reading column. */
+.j-contents { margin-top: clamp(40px, 4vw, 56px); }
+.j-contents-title { color: var(--j-ink); font-size: var(--fren-label); font-weight: var(--weight-semibold); }
+.j-contents ol { margin-top: 8px; }
+.j-contents a { display: flex; align-items: center; min-height: 36px; color: var(--j-ink-2); }
+.j-contents a[aria-current] { color: var(--j-ink); font-weight: var(--weight-semibold); }
+.j-flow > section + section { margin-top: var(--fren-section-space); }
+.j-flow h2, .j-flow h3, .j-next > p {
+  font-size: var(--fren-title);
+  line-height: var(--fren-heading-leading);
+  letter-spacing: var(--fren-title-tracking);
+  text-wrap: balance;
+}
+.j-flow h3 { margin-top: 56px; font-size: var(--fren-body); }
+.j-kicker { display: block; margin-bottom: 8px; font-size: var(--fren-label); font-weight: var(--weight-medium); letter-spacing: 0; color: var(--j-ink-2); }
+.j-flow section > p { margin-top: var(--gap-media-text); text-wrap: pretty; }
+.j-flow section > .j-takeaway { margin-block: 24px; font-size: clamp(1.375rem, 1.25rem + .4vw, 1.5rem); font-weight: 500; line-height: 1.3; text-wrap: balance; color: var(--j-ink); }
+.j-flow :is(h2, h3) + p { margin-top: var(--gap-subtitle-body); }
 .j-ref { text-decoration: underline; text-decoration-color: var(--j-ink-3); text-decoration-thickness: from-font; text-underline-offset: 3px; }
 /* Links to the project archive */
-.j-projects { display: flex; flex-wrap: wrap; column-gap: 24px; align-items: baseline; margin-top: 28px; font-size: .9375rem; }
+.j-projects { display: flex; flex-wrap: wrap; column-gap: 24px; align-items: baseline; margin-top: 28px; color: var(--j-ink); }
 .j-projects > span { color: var(--j-ink-3); font-size: .875rem; }
 .j-projects a { display: inline-block; padding-block: 10px; }
 .j-projects a span { font-family: Arial, sans-serif; font-size: .85em; }
 
-/* Optional detail */
-.j-notebook > p { max-width: var(--j-text); font: 400 1.125rem/1.55 var(--j-serif); text-wrap: pretty; }
-.j-notebook { margin-top: 28px; border-block: 1px solid var(--j-rule); }
-.j-notebook + .j-notebook { margin-top: 0; border-top: 0; }
-.j-notebook summary { cursor: pointer; }
-.j-notebook > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; font-size: .96875rem; font-weight: 500; line-height: 1.45; text-wrap: pretty; list-style: none; }
-.j-notebook > summary::-webkit-details-marker { display: none; }
-.j-notebook > summary::after { content: "+"; flex: none; font-size: 1.25rem; line-height: 1; }
-.j-notebook[open] > summary::after { content: "−"; }
-.j-notebook > p { margin: 0 0 1em; }
-.j-notebook > figure, .j-notebook > ul { margin: 8px 0 28px; }
-.j-notebook > .j-chart { border: 0; }
-.j-data table { width: 100%; border-block: 1px solid var(--j-ink); }
-.j-data th, .j-data td { padding-inline-end: 10px; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
-.j-data thead th { border-bottom: 1px solid var(--j-rule); color: var(--j-ink-2); }
-
 /* Charts and diagrams */
-.j-chart { container-type: inline-size; padding-top: 14px; border-top: 1px solid var(--j-ink); }
-.j-chart-title { max-width: 34em; font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -.005em; text-wrap: balance; }
-.j-chart-subtitle { max-width: var(--j-text); margin-top: 4px; }
+.j-chart { container-type: inline-size; }
+.j-flow h3 + .j-chart { margin-top: 20px; }
+.j-chart-title { color: var(--j-ink); font-size: var(--fren-body); font-weight: 600; line-height: 1.3; letter-spacing: -.005em; text-wrap: balance; }
+.j-chart-subtitle { margin-top: 4px; }
 .j-chart-body { margin-top: 20px; }
 .j-chart svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 .j-chart-narrow { display: none; max-width: 460px; }
@@ -185,78 +138,62 @@ html:has(.journal) { color-scheme: light; scroll-padding-top: 24px; }
 .j-chart .c-axis { font: 400 11.5px var(--j-sans); font-variant-numeric: tabular-nums; }
 .j-chart .c-text,
 .j-chart .c-strong { font-variant-numeric: tabular-nums; }
-.j-data { margin-top: 12px; }
-.j-data summary { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 3px; cursor: pointer; }
-.j-data table { max-width: var(--j-text); margin-top: 4px; font-size: var(--j-caption-size); }
+.j-plants { margin-top: 12px; font-size: var(--j-caption-size); }
+.journal summary { padding-block: 12px; font-size: var(--j-caption-size); font-weight: 600; cursor: pointer; }
+.j-data { width: 100%; border-collapse: collapse; font-size: inherit; }
+.j-data thead th { background: #f6f6f6; font-weight: 600; }
 .j-data th,
-.j-data td { padding-block: 6px; }
+.j-data td { border-block: 1px solid var(--j-rule); padding: 8px 12px; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .j-data tbody th { font-weight: 500; }
 
-/* References, notes and the way out */
-.j-refs { max-width: 46em; margin-top: 14px; color: var(--j-ink-2); font-size: .875rem; line-height: 1.55; }
-.j-refs li { padding-inline-start: 1.6em; text-indent: -1.6em; }
-.j-refs li + li { margin-top: 8px; }
-.j-refs cite { font-style: italic; }
-.j-refs a { overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--j-ink-3); text-decoration-thickness: from-font; text-underline-offset: 3px; }
-
-.j-next { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; margin-top: 64px; padding-block: 24px; border-block: 1px solid var(--j-ink); }
-.j-flow .j-next > p { margin: 0; font-family: var(--j-serif); font-size: var(--j-step-1); line-height: 1.3; }
-.j-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.j-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 20px; border: 1px solid var(--j-ink); font-size: .9375rem; font-weight: 500; line-height: 1.2; white-space: nowrap; transition: background-color .15s ease-out, color .15s ease-out; }
-.j-button--solid { background: var(--j-ink); color: var(--j-paper); }
-.j-button:active { transform: translateY(1px); }
+/* Project and contact links */
+.j-next { margin-top: 64px; }
+.j-next > p { font-weight: var(--weight-semibold); color: var(--j-ink); }
+.j-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--gap-head-content); }
 @media (hover: hover) {
-  .j-button:hover { background: var(--j-ink); color: var(--j-paper); }
-  .j-button--solid:hover { background: var(--j-paper); color: var(--j-ink); }
   .j-gallery-button:not(:disabled):hover { background: var(--j-ink); color: var(--j-paper); }
-  .j-refs a:hover { text-decoration-color: var(--j-ink); }
-  .j-masthead-back:hover { color: var(--j-ink-2); }
-  .j-ref:hover,
-  .j-footer a:hover { text-decoration-color: var(--j-ink); text-decoration-thickness: 2px; }
+  .j-ref:hover { text-decoration-color: var(--j-ink); text-decoration-thickness: 2px; }
   .j-contents a:hover { color: var(--j-ink); }
 }
 
-.j-footer { display: flex; flex-wrap: wrap; gap: 4px 32px; align-items: center; justify-content: space-between; margin-top: 96px; padding-block: 12px 32px; border-top: 1px solid var(--j-ink); color: var(--j-ink-2); font-size: .84375rem; }
-.j-footer ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.j-footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: from-font; text-underline-offset: 3px; }
-
+@media (min-width: 1024px) and (max-height: 720px) {
+  .j-contents { margin-top: 32px; }
+  .j-contents a { min-height: 30px; }
+}
+@media (min-width: 1024px) and (max-height: 620px) {
+  .journal .split-intro { position: static; }
+}
+@media (max-width: 1023px) {
+  .j-contents { margin-top: 36px; }
+  .j-contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .j-contents a { min-height: 44px; }
+}
 @media (min-width: 640px) {
-  .journal { --j-gutter: 32px; --j-image-height: clamp(200px, 28vw, 280px); }
+  .journal { --j-image-height: clamp(200px, 28vw, 280px); }
   .j-gallery { --j-image-height: clamp(216px, 30vw, 300px); }
-  .j-flow section > p { font-size: 1.1875rem; }
   .j-gallery-nav { display: flex; }
   .j-gallery .j-gallery-track:not(.swiper-initialized) .swiper-wrapper { gap: 24px; }
 }
 @media (max-width: 639px) {
-  .j-body { margin-top: 36px; }
+  .journal .split-layout { row-gap: 56px; }
+  .j-contents-title { font-size: var(--fren-title); }
+  .j-gallery:has(+ .j-chart) { margin-bottom: 24px; }
+  .j-gallery + .j-chart { margin-top: 24px; }
   .j-figure--pair { margin-inline: -10px; }
   .j-projects { display: grid; justify-items: start; }
-  .j-contents ol { column-gap: 12px; }
-  .j-gallery { --j-slide-max: calc(100vw - var(--j-gutter) - 40px); }
-  .j-data table { table-layout: fixed; }
-  .j-data td:last-child { padding-inline-end: 0; }
+  .j-gallery {
+    --j-gutter: 4.1025641026vw;
+    --j-slide-max: calc(100vw - var(--j-gutter) - 16px - var(--fren-mobile-card-peek));
+  }
+  .j-gallery .j-gallery-track { margin-inline-end: calc(-1 * var(--j-gutter)); padding-inline-end: var(--j-gutter); }
+  .j-data { table-layout: fixed; }
+  .j-data th, .j-data td { padding: 7px 6px; }
+  .j-data thead th:nth-child(2) { width: 26%; }
 }
-@media (min-width: 1080px) {
-  .journal { --j-gutter: 40px; }
-}
-/* Wide screens: the contents list moves into a margin column and follows the reader. */
-@media (min-width: 1320px) {
-  .journal { --j-page: 1220px; }
-  .j-body { display: grid; grid-template-columns: 160px minmax(0, var(--j-wide)); column-gap: 60px; align-items: start; }
-  .j-contents { position: sticky; top: 24px; padding-bottom: 0; border-bottom: 0; }
-  .j-contents ol { display: block; }
-  .j-contents a { min-height: 0; padding-block: 8px; }
-  .j-flow > section:first-child { margin-top: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .j-gallery-bar span { transition: none; }
-}
-
 @media print {
-  .j-skip, .j-masthead-back, .j-contents, .j-next, .j-data, .j-gallery-nav, .j-gallery-bar { display: none; }
+  body:has(.journal) .site-frame-slot, .j-contents, .j-next, .j-gallery-nav { display: none; }
   .j-gallery .j-gallery-track { overflow: visible; margin-inline-end: 0; }
   .j-gallery .swiper-wrapper { flex-wrap: wrap; row-gap: 20px; transform: none !important; }
   .j-slide { break-inside: avoid; }
-  .j-figure { break-inside: avoid; }
+  .j-figure:not(:has(.j-data)), .j-data tr { break-inside: avoid; }
 }

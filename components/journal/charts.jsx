@@ -1,12 +1,10 @@
 import { scaleBand, scaleLinear, range, rollup } from "d3";
 import {
-  clientGroups,
   habitatOrder,
   lightingStops,
   observationThemes,
   plants,
   wayfindingZones,
-  yearRange,
 } from "../../lib/process-journal-data";
 
 // Charts are drawn on the server with d3 scales and sent as plain SVG, so they need no script in the browser.
@@ -17,7 +15,7 @@ export const INK = "#141414";
 export const MUTED = "#6B6B6B";
 export const RULE = "#DADADA";
 export const QUIET = "#8C8C8C";
-export const WIDE = 1000;
+export const WIDE = 720;
 export const NARROW = 380;
 
 export function Chart({ n, title, subtitle, description, source, wide, narrow, children }) {
@@ -69,10 +67,17 @@ export const plantFacts = {
   unlisted: plants.filter((plant) => !plant.habitats.length).length,
 };
 
+function RowLines({ top, row, count, width }) {
+  return range(count + 1).map((index) => {
+    const y = top + index * row + 0.5;
+    return <line key={index} x1="0" x2={width} y1={y} y2={y} stroke={RULE} />;
+  });
+}
+
 function plantMatrix(description) {
-  const row = 19;
-  const nameWidth = 212;
-  const cell = 28;
+  const row = 24;
+  const nameWidth = 196;
+  const cell = 22;
   const blockWidth = nameWidth + cell * habitatOrder.length;
   const blocks = [plantGroups.slice(0, 1), plantGroups.slice(1)];
   const top = 78;
@@ -83,9 +88,10 @@ function plantMatrix(description) {
     <Svg width={WIDE} height={height} label={description}>
       {lines.map((list, block) => {
         // The slanted column heads reach past the block, so the second block stops short of the edge.
-        const left = block * (WIDE - blockWidth - 24);
+        const left = block * (WIDE - blockWidth - 36);
         return (
           <g key={block} transform={`translate(${left},0)`}>
+            <RowLines top={top} row={row} count={list.length} width={blockWidth} />
             {habitatCounts.map(({ habitat, count }) => (
               <text
                 key={habitat}
@@ -97,12 +103,11 @@ function plantMatrix(description) {
               </text>
             ))}
             {list.map((item, index) => {
-              const y = top + index * row;
+              const y = top + index * row + row / 2;
               if (item.head) {
                 return (
                   <g key={item.head.key}>
-                    <line x1="0" x2={blockWidth} y1={y + 2} y2={y + 2} stroke={INK} strokeWidth="1" />
-                    <text className="c-strong" x="0" y={y + 15} fill={INK}>
+                    <text className="c-strong" x="0" y={y + 4} fill={INK}>
                       {item.head.label}
                       <tspan className="c-text" fill={MUTED} dx="6">
                         {item.head.rows.length}
@@ -115,20 +120,20 @@ function plantMatrix(description) {
               const minor = typeLabel(plant.type) === "Other" && plant.type ? `, ${plant.type.toLowerCase()}` : "";
               return (
                 <g key={plant.name}>
-                  <text className="c-text" x="0" y={y + 13} fill={INK}>
+                  <text className="c-text" x="0" y={y + 4} fill={INK}>
                     {plant.name}
                     {minor ? <tspan fill={MUTED}>{minor}</tspan> : null}
                   </text>
                   {plant.habitats.length ? (
                     habitatOrder.map((habitat) =>
                       plant.habitats.includes(habitat) ? (
-                        <circle key={habitat} cx={x(habitat) + cell / 2} cy={y + 9} r="4.5" fill={habitat === "Plain" ? INK : QUIET} />
+                        <circle key={habitat} cx={x(habitat) + cell / 2} cy={y} r="4.5" fill={habitat === "Plain" ? INK : QUIET} />
                       ) : (
-                        <circle key={habitat} cx={x(habitat) + cell / 2} cy={y + 9} r="1.25" fill={RULE} />
+                        <circle key={habitat} cx={x(habitat) + cell / 2} cy={y} r="1.25" fill={RULE} />
                       ),
                     )
                   ) : (
-                    <text className="c-note" x={nameWidth + 8} y={y + 13} fill={MUTED}>
+                    <text className="c-note" x={nameWidth + 8} y={y + 4} fill={MUTED}>
                       habitat not listed
                     </text>
                   )}
@@ -144,7 +149,7 @@ function plantMatrix(description) {
 
 function plantBars(description) {
   const width = 300;
-  const row = 24;
+  const row = 28;
   const labelWidth = 74;
   const types = [
     ["Flower", typeCounts.get("Flower")],
@@ -157,12 +162,12 @@ function plantBars(description) {
   const height = second + 24 + types.length * row + 4;
   const bars = (rows, top, highlight) =>
     rows.map(([name, count], index) => (
-      <g key={name} transform={`translate(0,${top + index * row})`}>
-        <text className="c-text" x="0" y="15" fill={INK}>
+      <g key={name} transform={`translate(0,${top + index * row + row / 2})`}>
+        <text className="c-text" x="0" y="4" fill={INK}>
           {name}
         </text>
-        <rect x={labelWidth} y="4" width={x(count) - labelWidth} height="14" fill={!highlight || name === highlight ? INK : QUIET} />
-        <text className="c-strong" x={x(count) + 6} y="15" fill={INK}>
+        <rect x={labelWidth} y="-7" width={x(count) - labelWidth} height="14" fill={!highlight || name === highlight ? INK : QUIET} />
+        <text className="c-strong" x={x(count) + 6} y="4" fill={INK}>
           {count}
         </text>
       </g>
@@ -172,6 +177,7 @@ function plantBars(description) {
       <text className="c-strong" x="0" y="14" fill={INK}>
         Plants by habitat
       </text>
+      <RowLines top={24} row={row} count={habitatCounts.length} width={width} />
       {bars(
         habitatCounts.map(({ habitat, count }) => [habitat, count]),
         24,
@@ -180,6 +186,7 @@ function plantBars(description) {
       <text className="c-strong" x="0" y={second + 10} fill={INK}>
         Plants by type
       </text>
+      <RowLines top={second + 20} row={row} count={types.length} width={width} />
       {bars(types, second + 20, null)}
     </Svg>
   );
@@ -197,28 +204,26 @@ export function PlantChart({ n }) {
       wide={plantMatrix}
       narrow={plantBars}
     >
-      <details className="j-data">
-        <summary>View the {plants.length} plants as a table</summary>
-        <div className="j-table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Plant</th>
-                <th scope="col">Type</th>
-                <th scope="col">Habitat</th>
+      <details className="j-plants">
+        <summary id="plant-table-title">{total} plants and their habitats</summary>
+        <table className="j-data" aria-labelledby="plant-table-title">
+          <thead>
+            <tr>
+              <th scope="col">Plant</th>
+              <th scope="col">Type</th>
+              <th scope="col">Habitat</th>
+            </tr>
+          </thead>
+          <tbody>
+            {plants.map((plant) => (
+              <tr key={plant.name}>
+                <th scope="row">{plant.name}</th>
+                <td>{plant.type || "Not listed"}</td>
+                <td>{plant.habitats.join(", ") || "Not listed"}</td>
               </tr>
-            </thead>
-            <tbody>
-              {plants.map((plant) => (
-                <tr key={plant.name}>
-                  <th scope="row">{plant.name}</th>
-                  <td>{plant.type || "Not listed"}</td>
-                  <td>{plant.habitats.join(", ") || "Not listed"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       </details>
     </Chart>
   );
@@ -278,7 +283,7 @@ export function LightingChart({ n }) {
       title="The coolest light comes at 1 PM"
       subtitle="The bars show the range of color temperatures in kelvin. Each square shows the color on the original dial."
       description={`Range chart of five lighting stops. ${lightingStops.map((stop) => `${stop.label}: ${stop.low} to ${stop.high} kelvin`).join("; ")}.`}
-      source="From the UVA playroom design book. *The dial labels two positions “3:00 PM.” We’ve marked the later one “Before 6:00 PM.”"
+      source="From the playroom lighting schedule. *The dial labels two positions “3:00 PM.” We’ve marked the later one “Before 6:00 PM.”"
       wide={(description) => lighting(WIDE, description)}
       narrow={(description) => lighting(NARROW, description)}
     />
@@ -293,7 +298,7 @@ function zones(width, description) {
   const row = 50;
   const top = 8;
   const height = top + wayfindingZones.length * row + 34;
-  const x = scaleLinear([7120, 7190], [left, width - 10]);
+  const x = scaleLinear([7120, 7190], [Math.max(left, 16), width - 16]);
   const axisY = top + wayfindingZones.length * row + 4;
   return (
     <Svg width={width} height={height} label={description}>
@@ -378,9 +383,11 @@ function rooms(width, description) {
     tops.push(height);
     height += rowHeight(theme);
   });
-  height += 6;
   return (
-    <Svg width={width} height={height} label={description}>
+    <Svg width={width} height={height + 6} label={description}>
+      {[...tops, height].map((y) => (
+        <line key={y} x1="0" x2={width} y1={y + 0.5} y2={y + 0.5} stroke={RULE} />
+      ))}
       {observationThemes.map((theme, index) => {
         const y = tops[index];
         const squaresY = narrow ? y + 22 : y + 8;
@@ -389,7 +396,6 @@ function rooms(width, description) {
         const noteY = narrow ? (theme.rooms ? squaresY + size + 16 : y + 31) : squaresY + 13;
         return (
           <g key={theme.theme}>
-            {narrow ? null : <line x1="0" x2={width} y1={y + 0.5} y2={y + 0.5} stroke={RULE} strokeWidth="1" />}
             <text className="c-strong" x="0" y={narrow ? y + 14 : y + 22} fill={INK}>
               {theme.theme}
             </text>
@@ -417,106 +423,6 @@ export function RoomChart({ n }) {
       source="From the observation unit plan at Ascension Sacred Heart Pensacola."
       wide={(description) => rooms(WIDE, description)}
       narrow={(description) => rooms(NARROW, description)}
-    />
-  );
-}
-
-/* Project timeline ---------------------------------------------------- */
-
-export function timelineFacts(projects) {
-  const groups = clientGroups.map((group) => ({
-    ...group,
-    rows: group.ids.map((id) => {
-      const project = projects.find((item) => item.id === id);
-      if (!project) throw new Error(`Unknown project id: ${id}`);
-      const [start, end] = yearRange(project.year);
-      return { id, title: project.title, start, end };
-    }),
-  }));
-  const repeat = groups.filter((group) => group.rows.length > 1);
-  return {
-    groups,
-    total: groups.reduce((sum, group) => sum + group.rows.length, 0),
-    repeatClients: repeat.length,
-    repeatProjects: repeat.reduce((sum, group) => sum + group.rows.length, 0),
-  };
-}
-
-function timeline(width, description, facts) {
-  const narrow = width < WIDE;
-  const left = narrow ? 146 : 268;
-  const row = 22;
-  const top = 26;
-  const years = range(2019, 2026);
-  const x = scaleBand(years, [left, width - 4]);
-  let cursor = top;
-  const placed = facts.groups.map((group) => {
-    const head = cursor + 6;
-    cursor += row + 6;
-    const rows = group.rows.map((project) => {
-      const y = cursor;
-      cursor += row;
-      return { ...project, y };
-    });
-    cursor += 6;
-    return { ...group, head, rows };
-  });
-  const height = cursor + 4;
-  return (
-    <Svg width={width} height={height} label={description}>
-      {years.map((year) => (
-        <g key={year}>
-          <line x1={x(year)} x2={x(year)} y1={top - 6} y2={height - 4} stroke={RULE} strokeWidth="1" />
-          <text className="c-axis" x={x(year) + x.bandwidth() / 2} y="12" textAnchor="middle" fill={MUTED}>
-            {narrow ? `’${String(year).slice(2)}` : year}
-          </text>
-        </g>
-      ))}
-      <line x1={width - 4} x2={width - 4} y1={top - 6} y2={height - 4} stroke={RULE} strokeWidth="1" />
-      {placed.map((group) => {
-        const returning = group.rows.length > 1;
-        return (
-          <g key={group.client}>
-            <line x1="0" x2={width - 4} y1={group.head - 4} y2={group.head - 4} stroke={INK} strokeWidth="1" />
-            <text className="c-strong" x="0" y={group.head + 14} fill={INK}>
-              {narrow ? group.client.replace(", Pensacola", "") : group.client}
-            </text>
-            {group.rows.map((project) => (
-              <g key={project.id}>
-                <text className="c-text" x="0" y={project.y + 15} fill={returning ? INK : MUTED}>
-                  {project.title}
-                </text>
-                <rect
-                  x={x(project.start) + 2}
-                  y={project.y + 5}
-                  width={x(project.end) + x.bandwidth() - x(project.start) - 4}
-                  height="12"
-                  fill={returning ? INK : QUIET}
-                />
-              </g>
-            ))}
-          </g>
-        );
-      })}
-    </Svg>
-  );
-}
-
-const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-export const word = (value) => numberWords[value] ?? String(value);
-export const Word = (value) => word(value).replace(/^./, (letter) => letter.toUpperCase());
-
-export function TimelineChart({ n, projects }) {
-  const facts = timelineFacts(projects);
-  return (
-    <Chart
-      n={n}
-      title={`${Word(facts.total)} projects, 2019–2025`}
-      subtitle={`The dark bars show the ${word(facts.repeatProjects)} projects we worked on with ${word(facts.repeatClients)} returning clients.`}
-      description={`Timeline from 2019 to 2025. ${facts.groups.map((group) => `${group.client}: ${group.rows.map((project) => `${project.title}, ${project.start === project.end ? project.start : `${project.start} to ${project.end}`}`).join("; ")}`).join(". ")}.`}
-      source="From the FREN project archive."
-      wide={(description) => timeline(WIDE, description, facts)}
-      narrow={(description) => timeline(300, description, facts)}
     />
   );
 }

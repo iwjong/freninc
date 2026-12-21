@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { setGalleryProgress } from "../gallery-progress";
 
 // The moving part of a gallery. Without script the row scrolls sideways on its own; with script it becomes the same
 // Swiper slider the rest of the site uses: drag, swipe, a sideways trackpad gesture, the two buttons, or the arrow keys.
@@ -31,7 +32,7 @@ export default function GalleryMotion({ label, children }) {
       if (cancelled || slider.current) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const report = (swiper) => {
-        if (bar.current) bar.current.style.transform = `scaleX(${0.08 + 0.92 * Math.min(1, Math.max(0, swiper.progress || 0))})`;
+        if (bar.current) setGalleryProgress(bar.current, swiper.progress);
         setState((previous) => {
           const next = { ready: true, start: swiper.isBeginning, end: swiper.isEnd, locked: swiper.isLocked };
           return previous.ready === next.ready && previous.start === next.start && previous.end === next.end && previous.locked === next.locked
@@ -47,6 +48,7 @@ export default function GalleryMotion({ label, children }) {
         speed: reduce ? 0 : 650,
         grabCursor: true,
         watchOverflow: true,
+        watchSlidesProgress: true,
         lazyPreloadPrevNext: 2,
         // Captions stay selectable: a drag that starts on text does not move the row.
         noSwiping: true,
@@ -114,7 +116,7 @@ export default function GalleryMotion({ label, children }) {
       <div className="swiper j-gallery-track" ref={track} role="region" aria-label={label} tabIndex={state.locked ? -1 : 0} onKeyDown={onKeyDown}>
         <div className="swiper-wrapper">{children}</div>
       </div>
-      <div className={usable ? "j-gallery-bar is-ready" : "j-gallery-bar"} aria-hidden="true">
+      <div className={`gallery-progress j-gallery-bar${usable ? " is-ready" : ""}`} aria-hidden="true">
         <span ref={bar} />
       </div>
     </>

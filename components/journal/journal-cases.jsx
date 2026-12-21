@@ -1,28 +1,29 @@
 import { galleries } from "../../lib/process-journal-galleries";
 import { LightingChart, PlantChart, RoomChart, ZoneChart, plantFacts, roomTotal } from "./charts";
-import { Figure, Plates } from "./figure";
+import { Figure, Picture, Plates } from "./figure";
 import { Gallery } from "./gallery";
 import { F, ProjectLinks, SectionHeading, years } from "./journal-shared";
 
-export function UvaCase() {
+export function SpatialDesign() {
   return (
-    <section aria-labelledby="uva">
-      <SectionHeading id="uva" />
+    <section id="uva" aria-labelledby="spatial-design">
+      <SectionHeading id="spatial-design" />
       <p>
-        On the builder’s plan, the tree in the middle of the playroom has a precise position. On the Explorer Map, it has a
-        hollow where you can leave a wish. There’s even a line at the top of the map for the explorer to sign their name.
+        We draw a space from above to see how everything fits. Then we follow a visitor through it.
+        What draws you across the room? Where could you pause without getting in someone’s way?
       </p>
       <p>
-        We made both drawings for <em>Play as Care</em>, a room at UVA Health Children’s where children can practice movements
-        during recovery. Take the canoe. A child can paddle sitting down or standing up. Three sensors in the room
-        pick up the movement. As you sweep your arms, the view along the river changes.
+        On the builder’s plan, the tree in the middle of the playroom has a precise position.
+        On the children’s map, it has a hollow where you can leave a wish. There’s even a line
+        at the top for the explorer to sign their name.
       </p>
       <p>
-        We also designed for days when paddling feels like too much. There’s a reading nook tucked into the trees
-        and a spot in the middle where you can sit and watch the seasons turn.
+        The room gives children a way to practice movements during recovery. Three sensors pick up
+        the sweep of a paddle stroke, seated or standing, and the view along the river changes.
+        On a quieter day, there’s a reading nook tucked into the trees.
       </p>
 
-      <h3 id="section-5.3">What grows beside the water?</h3>
+      <h3 id="section-5.3">Researching a landscape before drawing it</h3>
       <p>
         For the forest, we followed the route of the Lewis and Clark expedition. Our illustrators made a list of {plantFacts.total} plants.
         We could draw blue flax in the mountains or out on the plains. Wild rice belonged by the river.
@@ -33,15 +34,14 @@ export function UvaCase() {
         the cartoon guide who helps children decide what to pack. A life jacket for the canoe? Sunscreen for the trail?
       </p>
       <Gallery n={F.uvaResearch} data={galleries.uvaResearch} />
-      <details className="j-notebook">
-        <summary>Inside the sketchbook · {plantFacts.total} plants and their habitats</summary>
-        <PlantChart n={F.plants} />
-      </details>
+      <h3>Inside the sketchbook · {plantFacts.total} plants and their habitats</h3>
+      <PlantChart n={F.plants} />
 
-      <h3 id="room-4250">Projection tests in Room 4250</h3>
+      <h3 id="room-4250">Testing a projection at full scale</h3>
       <p>
-        The ladder was still out when we projected Young Clark’s packing game onto the wall at UVA Health
-        Children’s. Could you spot the life jacket and read its label from across the room?
+        A label that’s easy to read on a monitor can disappear across a room. While the ladder
+        was still out, we projected the packing game onto the wall and stepped back.
+        Could we spot the life jacket and read its label from the far side?
       </p>
       <div className="j-figure j-figure--pair" id={`figure-${F.uvaRoom4250}`}>
         <Plates
@@ -72,31 +72,55 @@ export function UvaCase() {
       </p>
       <Gallery n={F.uvaDesign} data={galleries.uvaDesign} />
 
-      <h3 id="playroom-light">A day in the playroom</h3>
+      <ProjectLinks ids={["uva-therapeutic-playroom"]} />
+    </section>
+  );
+}
+
+export function LightingDesign() {
+  return (
+    <section id="playroom-light" aria-labelledby="lighting">
+      <SectionHeading id="lighting" />
       <p>
-        How should the forest look at nine in the morning? We gave the room a warm light at first,
-        let it grow cooler until one in the afternoon, then brought the warmth back toward evening.
+        We test light against the surfaces it will fall on, then decide how it should change
+        while people are there. In the painted forest, we started with warm morning light,
+        let it grow cooler until one in the afternoon and brought the warmth back toward evening.
       </p>
       <Gallery n={F.uvaLighting} data={galleries.uvaLighting} />
-      <details className="j-notebook" id="section-5.5">
-        <summary>How the light changes from morning to evening</summary>
-        <LightingChart n={F.lighting} />
-      </details>
+      <h3 id="section-5.5">Programming color temperature</h3>
+      <LightingChart n={F.lighting} />
 
-      <h3 id="section-5.6">Can you follow a river down a hallway?</h3>
+      <h3 id="section-6.7">Building the lighting controls</h3>
       <p>
-        In the playroom, the river was a place to paddle. When UVA asked us back to work on wayfinding,
-        we wondered if that same river could help a family find a hospital room.
+        For an underwater scene in another hospital, we programmed hundreds of bulbs to make
+        sunlight appear to ripple through water. The hospital needed the lights to stay off its
+        network, so we used small Raspberry Pi computers to run them on a separate wireless network.
       </p>
+    </section>
+  );
+}
+
+export function Wayfinding() {
+  return (
+    <section id="section-5.6" aria-labelledby="wayfinding">
+      <SectionHeading id="wayfinding" />
       <p>
-        We went back to our notes on the Lewis and Clark route and drew four landscapes in UVA’s colors.
-        We gave the river a green willow, filled the plains with purple wildflowers and painted the forest
-        in blue shade. An orange sunset lit up the Rockies.
+        We sketch the trip from the elevator to the door. At each turn we ask what people can
+        see, what they need to decide and how they’ll know they’ve arrived. A color can carry
+        across a long corridor. A room number matters most up close.
+      </p>
+
+      <h3>Turning a story into a map</h3>
+      <p>
+        For a children’s hospital, we started with a river families knew from the playroom.
+        It became one of four landscapes in the hospital’s colors. A green willow marks the river,
+        purple wildflowers cover the plains, the forest sits in blue shade and an orange sunset
+        lights up the Rockies.
       </p>
       <Gallery n={F.uvaWayStudies} data={galleries.uvaWayStudies} />
 
       <p>
-        In the Battle Building, we arranged the landscapes by elevation. Ride the elevator up from the third
+        In one building, we arranged the landscapes by elevation. Ride the elevator up from the third
         floor to the sixth and you climb from the river through the plains and forest to the mountains.
         In the main hospital, all four landscapes share the seventh floor. They tell you which way to turn
         when you step off the elevator.
@@ -104,7 +128,7 @@ export function UvaCase() {
       <p>
         That’s where the animals came in. We took a cue from the bronze sculptures in the children’s garden
         and gave each landscape a pair of guides. Follow the green row in our signage manual.
-        An otter marks the third floor of the Battle Building. A duck marks the entrance to neonatal
+        An otter marks the third floor in one building. A duck marks the entrance to neonatal
         intensive care in the main hospital. They live along the same river.
       </p>
       <Gallery n={F.uvaWayConcept} data={galleries.uvaWayConcept} />
@@ -114,7 +138,7 @@ export function UvaCase() {
         There it is again, running through the birches on the wall.
       </p>
 
-      <h3 id="section-5.7">The butterfly on the bear’s nose</h3>
+      <h3 id="section-5.7">A landmark you can describe to a child</h3>
       <p>
         On our drawing for the pediatric intensive care sign, a bear fits in a small orange circle beside
         the room numbers. At the entrance, the same bear fills a door.
@@ -146,65 +170,98 @@ export function UvaCase() {
         By the time you reach a patient’s room, the bear has done its job. On the small sign beside
         the door, we left off the animal and set the room number in raised numerals with braille underneath.
       </p>
-      <details className="j-notebook">
-        <summary>How the signs changed from proposal to installation</summary>
-        <p>
-          Our entrance proposal pictured the purple plains rising into orange mountains between 7 Central and
-          7 West. In the signage manual, the two entrances share the plains. You can see the change above the
-          doors to 7 West, where a rabbit sits beside the numbers 7167 through 7182.
-        </p>
-        <Gallery n={F.uvaWaySigns} data={galleries.uvaWaySigns} />
-        <ZoneChart n={F.zoneRooms} />
-      </details>
 
-      <h3 id="section-5.8">A wall worth looking at again</h3>
+      <h3 id="wayfinding-guidelines">How the signs changed from proposal to installation</h3>
       <p>
-        In the bone marrow transplant unit, a child might see the same wall for weeks. How much of the picture should
-        give itself away on the first day?
+        Imagine stepping off the elevator with a child on your way to 7 West. You can see
+        the band of color above the doors before you can read a word. As you walk closer,
+        the animal, the unit name and the room numbers come into focus.
       </p>
       <p>
-        For <em>Quiet Wonder</em>, we tucked a family of beavers into tall grass. A child can find them with a tablet,
-        or tap a bird in flight to hear its call. The characters also appear in a picture book, and the story extends
-        to a mural in the Emergency Department.
+        We turned that sequence into wayfinding guidelines. The drawings show which cues
+        belong together and how their size and placement change from an overhead sign to a door.
       </p>
-      <ProjectLinks ids={["uva-therapeutic-playroom", "uva-wayfinding", "uva-experience-design"]} />
+      <Figure
+        n={F.uvaWayGuidelines}
+        size="wide"
+        caption={
+          <>
+            We paired the hospital’s colors and the Belizio typeface with landscape and animal icons.
+            In this early proposal, 7 West is still in the orange mountains.{" "}
+            <a className="j-ref" href="/assets/about/process/detail/uva-wayfinding-identity-board-1600.webp" target="_blank" rel="noopener">
+              View the full-size board <span aria-hidden="true">↗</span>
+            </a>
+          </>
+        }
+      >
+        <Picture
+          slug="uva-wayfinding-identity-board"
+          alt="Wayfinding design board with type samples, photographs and four rows of signs for the orange mountains, blue forest, purple plains and green river."
+        />
+      </Figure>
+      <p>
+        In our signage manual, 7 West shares the purple plains with 7 Central. Look above the
+        doors to 7 West and you’ll see a rabbit beside the room numbers, 7167 through 7182.
+      </p>
+      <p>
+        We also planned to connect the signs to augmented reality on phones and smart glasses.
+        That plan shaped our choice of colors and the silhouettes we drew. We wanted a child to recognize
+        the same purple and the rabbit’s long ears on a screen and above the door.
+      </p>
+      <Gallery n={F.uvaWaySigns} data={galleries.uvaWaySigns} />
+      <ZoneChart n={F.zoneRooms} />
+
+      <h3 id="section-6.8">Choosing landmarks people already know</h3>
+      <p>
+        What might an older adult recognize on the way back to their room? In {years.observation},
+        we drew on familiar coastal views for an observation unit in Pensacola.
+      </p>
+      <p>
+        The boardwalk at Pensacola Beach and the brick arches of Fort Pickens distinguish one
+        stretch of rooms from another. At the entrance, animated aircraft cross a view of the
+        Naval Air Station under lighting that follows the feel of daylight.
+      </p>
+      <Gallery n={F.observation} data={galleries.observation} />
+      <h3>Placing landmarks along a route</h3>
+      <p>
+        Three landmarks account for all {roomTotal} patient rooms. The other two appear at a nursing station and an entrance.
+      </p>
+      <RoomChart n={F.observationRooms} />
+      <ProjectLinks ids={["uva-wayfinding", "ash-observation-unit"]} />
     </section>
   );
 }
 
-export function StuderCase() {
+export function InteractionDesign() {
   return (
-    <section aria-labelledby="studer">
-      <SectionHeading id="studer" />
+    <section id="studer" aria-labelledby="interaction">
+      <SectionHeading id="interaction" />
       <p id="section-6.6">
-        How long should a submarine voyage last? At Studer Family Children’s Hospital in Pensacola, we found the answer
-        in the treatment schedule. We timed the film in the Movie Room to a 45-minute chemotherapy infusion.
-        On screen, the submarine travels along the ocean floor past creatures that make their own light.
+        Before we decide what a screen should do, we ask how much time someone has and
+        how much they want to do themselves. A film can carry a story while someone rests.
+        A tablet lets them stop and explore a detail for as long as they like.
       </p>
+      <h3>Timing a story to a visit</h3>
       <p id="shore-to-twilight">
-        The voyage starts long before the film does. In <em>Shore to Twilight</em>, gulls and pelicans greet you at
-        the beach by the entrance. The playroom is still close to shore. The corridor and patient rooms take you into
-        open water. By the time you reach the Movie Room, you’re deep enough to see the glow.
+        How long should a submarine voyage last? In a pediatric oncology unit, the answer
+        was in the treatment schedule. We timed the film to a 45-minute chemotherapy infusion.
+        On screen, a submarine travels past creatures that make their own light.
       </p>
       <p>
-        Some children make that trip many times. We built in room for new scenes so they can find something
-        different with a phone or tablet the next day.
+        The voyage starts before the film does. Gulls and pelicans greet you at the beach
+        by the entrance. The playroom is still close to shore. The corridor and patient rooms
+        take you into open water. By the time you reach the Movie Room, you’re deep enough to see the glow.
       </p>
 
-      <h3 id="section-6.3">How deep is this hallway?</h3>
+      <h3 id="section-6.3">Drawing the sequence of rooms</h3>
       <p>
-        We’d already used ocean depth as a map for <em>Through the Glass</em> in {years.studerIntensive}.
-        Each department got its own depth. Pale blues and bright reef fish marked pediatric intensive care.
-        The water turned a deeper green in the pre-op and recovery areas.
+        In an earlier design from {years.studerIntensive}, we used ocean depth to distinguish departments.
+        Pale blues and bright reef fish marked pediatric intensive care. The water turned a deeper green
+        in pre-op and recovery. The drawings below show how we used depth in both layouts.
       </p>
       <Gallery n={F.studerDrawings} data={galleries.studerDrawings} />
-      <p id="section-6.7">
-        To get the effect of sunlight rippling underwater, we programmed hundreds of bulbs to change over the course
-        of the day. The hospital needed the lights to stay off its network. We used small Raspberry Pi computers to
-        run the lighting on a separate wireless network.
-      </p>
 
-      <h3 id="section-6.4">The dogs put on scuba gear</h3>
+      <h3 id="section-6.4">Linking a painted scene to an app</h3>
       <p>
         The hospital already had guides the children knew. We drew its therapy dogs in diving masks and put them on
         screens along the way from the waiting area to treatment. They turn up again in the underwater scenes children
@@ -218,42 +275,35 @@ export function StuderCase() {
       </p>
       <Gallery n={F.studerApp} data={galleries.studerApp} />
 
-      <h3 id="section-6.8">Back on shore</h3>
+      <h3 id="section-5.8">Designing for a second visit</h3>
       <p>
-        In {years.observation}, Ascension Sacred Heart Pensacola asked us to design a separate observation unit for
-        older adults. We stayed close to the same stretch of coast, this time looking for places someone might
-        recognize from land.
+        We left room to add new underwater scenes for children who come back regularly.
+        In a bone marrow transplant unit, a child might see the same wall for weeks.
+        How much of the picture should give itself away on the first day?
       </p>
       <p>
-        In <em>Above the Bay</em>, the boardwalk at Pensacola Beach and the brick arches of Fort Pickens help
-        distinguish one stretch of rooms from another. At the entrance, the view turns toward the Naval Air Station.
-        Animated aircraft and lighting that follows the feel of daylight complete the scene.
+        We tucked a family of beavers into tall grass. A child can find them with a tablet,
+        or tap a bird in flight to hear its call. The characters also appear in a picture book,
+        and the story extends to a mural in the Emergency Department.
       </p>
-      <Gallery n={F.observation} data={galleries.observation} />
-      <details className="j-notebook">
-        <summary>Where the five landmarks appear across the unit</summary>
-        <p>
-          Three landmarks account for all {roomTotal} patient rooms. The other two appear at a nursing station and an entrance.
-        </p>
-        <RoomChart n={F.observationRooms} />
-      </details>
-      <ProjectLinks ids={["sfch-picu-pacu-family", "sfch-oncology", "ash-observation-unit"]} />
+      <ProjectLinks ids={["sfch-oncology", "sfch-picu-pacu-family", "uva-experience-design"]} />
     </section>
   );
 }
 
-export function HcaCase() {
+export function InclusiveDesign() {
   return (
-    <section aria-labelledby="hca">
-      <SectionHeading id="hca" />
+    <section id="hca" aria-labelledby="inclusion">
+      <SectionHeading id="inclusion" />
       <p>
-        From the corridor at the Dwaine and Cynthia Willett Children’s Hospital of Savannah, you can look out into
-        the garden and see a boat. Follow the path outside and a ramp takes you up to the wheel.
+        We trace the whole route to an activity. Can you see it from the entrance?
+        Can you reach the controls? Is there a comfortable place to watch and still feel
+        part of what’s happening?
       </p>
       <p id="section-7.1">
-        The hospital wanted children with different mobility needs to be able to play together. We worked with
-        families, clinicians and child life specialists on a garden where a child could take the helm or sit with
-        someone in the shade and watch.
+        In a hospital garden in Savannah, families and care teams wanted children with
+        different mobility needs to play together. You can see the boat from the corridor.
+        Outside, a path leads to a ramp up to the wheel, with seating in the shade nearby.
       </p>
       <p id="section-7.3">
         We filmed trips along the Savannah River for the screen at the helm. Look down from the screen and there’s
@@ -262,7 +312,7 @@ export function HcaCase() {
       </p>
       <Gallery n={F.hcaDrawings} data={galleries.hcaDrawings} />
 
-      <h3 id="section-7.4">What goes under a boat on dry land?</h3>
+      <h3 id="section-7.4">Planning for sound and screens before construction</h3>
       <p>
         Our boat drawings show six speakers outside, three inside, a subwoofer and three outdoor displays.
         Before the crew could pour the concrete, we had to work out how to get the wiring to each one.
@@ -281,27 +331,27 @@ export function HcaCase() {
   );
 }
 
-export function TelfairCase() {
+export function VisualIdentity() {
   return (
-    <section aria-labelledby="telfair">
-      <SectionHeading id="telfair" />
+    <section id="telfair" aria-labelledby="identity">
+      <SectionHeading id="identity" />
       <p id="section-8.1">
-        One gallery wall at Telfair tells the story of two exhibitions. For <em>Impressionism</em>, we arranged
-        pictures in circles across it. In <em>Maritime</em>, the circles became portholes.
+        We decide which shapes and colors people should recognize on every visit and which
+        can change with the story. A circle can frame a painting one season and become a
+        porthole the next.
       </p>
       <p>
-        Telfair Museums wanted to introduce families to different artists on return visits. Our job was to make
-        room for both an Impressionist garden and William O. Golding’s maritime drawings, while keeping the
-        children’s museum recognizable from one visit to the next.
+        At Telfair Children’s Art Museum, the same gallery had to accommodate an Impressionist
+        garden and William O. Golding’s maritime drawings. We started with the museum’s initials.
       </p>
       <p id="section-8.3">
-        We started with what a family would see on every visit. Cut a wedge out of a circle, set it beside a
-        triangle, then add a square with a notch. Together they spell CAM, for Children’s Art Museum. We carried
+        Cut a wedge out of a circle, set it beside a triangle, then add a square with a notch.
+        Together they spell CAM, for Children’s Art Museum. We carried
         those shapes and a palette of blue, pink and purple across flags, printed pieces and signs.
       </p>
       <Gallery n={F.telfairIdentity} data={galleries.telfairIdentity} />
 
-      <h3 id="section-8.4">The shape of the gallery</h3>
+      <h3 id="section-8.4">Testing graphics on a curved wall</h3>
       <p>
         On the floor plan, a line tells us where the wall curves. In the gallery, a grid of light shows
         what that curve does to a projected image. We can follow a single line from one end of the wall
@@ -317,7 +367,29 @@ export function TelfairCase() {
         projected lily pads float in a pond edged with real plants. A child can step into the picture while someone
         standing beside them takes in the whole painting.
       </p>
-      <h3 id="section-8.6">A voyage through <em>Maritime</em></h3>
+
+      <h3 id="telfair-characters">Using characters to explain an idea</h3>
+      <p>
+        What color is the water in a pond? Look closely at an Impressionist painting and you might find
+        a little pink, a little green and a dozen shades of blue.
+      </p>
+      <p>
+        We created a cast of characters children could relate to and used their stories to introduce ideas
+        that can be difficult to explain, from the way light changes color to the marks a painter leaves
+        with a brush.
+      </p>
+      <Figure n={F.telfairCharacters} caption="From early expressions and sketches to a 3D character model.">
+        <Picture
+          slug="character-child-3d-model-sheet"
+          alt="Six facial expressions and two full-length drawings of a girl with a high ponytail, alongside wireframe and color views of her 3D model."
+        />
+      </Figure>
+      <p>
+        We also designed the characters with the museum’s marketing in mind, so children could meet
+        a familiar face on a poster or an invitation before they ever stepped into the gallery.
+      </p>
+
+      <h3 id="section-8.6">Adapting the same shapes to a new exhibition</h3>
       <p>
         For <em>Maritime</em> in {years.telfairMaritime}, we started with the vessels Golding drew. A welcome mural
         leads to a voyage map. Pipes wind between the portholes. On the floor, a school of fish swims through

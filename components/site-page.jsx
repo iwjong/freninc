@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { initContactForm } from "./contact-form";
+import { attachGalleryProgress } from "./gallery-progress";
 import "lenis/dist/lenis.css";
 
-export default function SitePage({ html }) {
+export default function SitePage({ html, frame, activePath, children }) {
   const root = useRef(null);
 
   useEffect(() => {
@@ -44,9 +45,9 @@ export default function SitePage({ html }) {
       }
     }, { rootMargin: "0px 0px -8% 0px" });
     // The project list is one long section, so there each project is revealed on its own.
-    // The legal pages are for reading and searching, so their clauses stay put.
+    // Keep long reading sections in place for searches and anchor links.
     page.querySelectorAll("main section, .project-item").forEach((block) => {
-      if (!block.querySelector(".project-item") && !block.closest(".legal-page")) revealObserver?.observe(block);
+      if (!block.querySelector(".project-item") && !block.closest(".legal-page, .journal")) revealObserver?.observe(block);
     });
 
     // Wheel and trackpad scrolling ease to a stop (Lenis). Touch keeps the device's own momentum scrolling.
@@ -105,6 +106,7 @@ export default function SitePage({ html }) {
         // Images two slides either side of the view load ahead, so a swipe never arrives at an empty slide.
         lazyPreloadPrevNext: 2,
       });
+      if (!hero) attachGalleryProgress(swiper);
       element.tabIndex = 0;
       element.setAttribute("role", "region");
       element.setAttribute("aria-label", hero ? "Featured work" : purpose ? "Our purpose" : cardGallery ? element.getAttribute("aria-label") : `${element.closest(".project-item").querySelector(".brand").textContent} gallery`);
@@ -137,7 +139,8 @@ export default function SitePage({ html }) {
       swiper.destroy(true, true);
       purposeGallery.removeAttribute("tabindex");
     };
-    page.querySelectorAll(".swiper").forEach((element) => { if (element !== purposeGallery) carouselObserver.observe(element); });
+    // Journal galleries manage their own Swiper instances in GalleryMotion.
+    page.querySelectorAll(".swiper:not(.j-gallery-track)").forEach((element) => { if (element !== purposeGallery) carouselObserver.observe(element); });
     if (purposeGallery) {
       syncPurposeGallery();
       listen(purposeStacked, "change", syncPurposeGallery);
@@ -190,7 +193,7 @@ export default function SitePage({ html }) {
     });
 
     page.querySelectorAll(".site-link, .menu-links a").forEach((link) => {
-      if (link.getAttribute("href") === window.location.pathname) {
+      if (link.getAttribute("href") === (activePath ?? window.location.pathname)) {
         link.classList.add("active");
         link.setAttribute("aria-current", "page");
       }
@@ -321,7 +324,18 @@ export default function SitePage({ html }) {
       cursor.remove();
       document.body.style.overflow = "";
     };
-  }, [html]);
+  }, [html, frame, activePath]);
+
+  if (frame) {
+    return (
+      <div ref={root}>
+        <a className="site-skip" href="#main-content">Skip to content</a>
+        <div className="site-frame-slot" dangerouslySetInnerHTML={{ __html: frame.header }} />
+        <main id="main-content">{children}</main>
+        <div className="site-frame-slot" dangerouslySetInnerHTML={{ __html: frame.footer }} />
+      </div>
+    );
+  }
 
   return <div ref={root} dangerouslySetInnerHTML={{ __html: html }} />;
 }

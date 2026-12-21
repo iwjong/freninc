@@ -151,7 +151,7 @@ export function MaterialsDiagram({ n }) {
       subtitle="We use these six questions to look back at the rooms in this journal."
       description={description}
       source="Diagram by FREN, drawn for this journal."
-      wide={() => panels(WIDE, 6, materials, description)}
+      wide={() => panels(WIDE, 3, materials, description)}
       narrow={() => panels(NARROW, 2, materials, description)}
     />
   );
@@ -343,7 +343,7 @@ const PHI = 1.618;
 
 function proportion(width, description) {
   const narrow = width === NARROW;
-  const unit = narrow ? 46 : 104;
+  const unit = narrow ? 46 : 76;
   const gap = narrow ? 0 : 32;
   const items = [
     { name: "Golden section", note: "1 : 1.618", units: PHI, divide: true },
