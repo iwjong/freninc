@@ -10,7 +10,7 @@ import {
 // Charts are drawn on the server with d3 scales and sent as plain SVG, so they need no script in the browser.
 // Each one is drawn twice, for a wide and a narrow column; CSS shows the one that fits.
 
-// Neutral grays only. The page carries no color of its own, so the project images are the only color on it.
+// Charts use neutral grays except where color is part of the data.
 export const INK = "#141414";
 export const MUTED = "#6B6B6B";
 export const RULE = "#DADADA";
@@ -233,13 +233,14 @@ export function PlantChart({ n }) {
 
 function lighting(width, description) {
   const narrow = width === NARROW;
-  const height = narrow ? 310 : 340;
-  const margin = { top: 26, right: narrow ? 4 : 12, bottom: 58, left: narrow ? 40 : 58 };
+  const height = 420;
+  const margin = { top: 8, right: narrow ? 4 : 12, bottom: 34, left: narrow ? 40 : 58 };
   const x = scaleBand(
     lightingStops.map((stop) => stop.label),
     [margin.left, width - margin.right],
-  ).padding(narrow ? 0.18 : 0.3);
-  const y = scaleLinear([2500, 6500], [height - margin.bottom, margin.top]);
+  ).paddingInner(narrow ? 0.08 : 0.2).paddingOuter(0.06);
+  // Leave space for all three labels even in the shortest range (500 K at 1 PM).
+  const y = scaleLinear([2750, 6250], [height - margin.bottom, margin.top]);
   return (
     <Svg width={width} height={height} label={description}>
       {y.ticks(4).map((tick) => (
@@ -252,22 +253,18 @@ function lighting(width, description) {
       ))}
       {lightingStops.map((stop) => {
         const center = x(stop.label) + x.bandwidth() / 2;
+        const top = y(stop.high);
+        const bottom = y(stop.low);
         return (
-          <g key={stop.label}>
-            <rect x={x(stop.label)} y={y(stop.high)} width={x.bandwidth()} height={y(stop.low) - y(stop.high)} fill={INK} />
-            <text className="c-strong" x={center} y={y(stop.high) - 7} textAnchor="middle" fill={INK}>
-              {narrow ? `${stop.low}-${stop.high}` : `${stop.low} to ${stop.high} K`}
-            </text>
-            <text className="c-text" x={center} y={height - margin.bottom + 20} textAnchor="middle" fill={INK}>
+          <g key={stop.label} textAnchor="middle" fill={INK}>
+            <rect x={x(stop.label)} y={top} width={x.bandwidth()} height={bottom - top} fill={stop.hex} />
+            <text className="c-text" x={center} y={top + 16}>{stop.high} K</text>
+            <text className="c-strong" x={center} y={(top + bottom) / 2 + 4}>{stop.hex}</text>
+            <text className="c-text" x={center} y={bottom - 8}>{stop.low} K</text>
+            <text className="c-text" x={center} y={height - margin.bottom + 20}>
               {narrow ? stop.label.replace("Before ", "By ").replace(":00", "") : stop.label}
               {stop.note ? "*" : ""}
             </text>
-            <rect x={center - (narrow ? 5 : 34)} y={height - margin.bottom + (narrow ? 26 : 29)} width="10" height="10" fill={stop.hex} stroke={INK} strokeWidth="0.75" />
-            {narrow ? null : (
-              <text className="c-axis" x={center - 18} y={height - margin.bottom + 38} fill={MUTED}>
-                {stop.hex}
-              </text>
-            )}
           </g>
         );
       })}
@@ -281,8 +278,8 @@ export function LightingChart({ n }) {
     <Chart
       n={n}
       title="The coolest light comes at 1 PM"
-      subtitle="The bars show the range of color temperatures in kelvin. Each square shows the color on the original dial."
-      description={`Range chart of five lighting stops. ${lightingStops.map((stop) => `${stop.label}: ${stop.low} to ${stop.high} kelvin`).join("; ")}.`}
+      subtitle="Each bar shows the color from the original dial and the light’s temperature range in kelvin (K)."
+      description={`Range chart of five lighting stops. ${lightingStops.map((stop) => `${stop.label}: ${stop.low} to ${stop.high} kelvin, ${stop.hex}`).join("; ")}.`}
       source="From the playroom lighting schedule. *The dial labels two positions “3:00 PM.” We’ve marked the later one “Before 6:00 PM.”"
       wide={(description) => lighting(WIDE, description)}
       narrow={(description) => lighting(NARROW, description)}
