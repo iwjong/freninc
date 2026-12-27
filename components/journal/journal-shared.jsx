@@ -1,6 +1,7 @@
 import { projects } from "../../content/projects";
 import { yearRange } from "../../lib/process-journal-data";
 import { galleries } from "../../lib/process-journal-galleries";
+import { projectHref } from "../../lib/site";
 
 // Years come from the project list, so the journal and the projects page cannot disagree.
 function span(ids) {
@@ -80,7 +81,7 @@ export function ProjectLinks({ ids }) {
         const project = projects.find((item) => item.id === id);
         if (!project) throw new Error(`Unknown project id: ${id}`);
         return (
-          <a key={id} className="j-ref" href={`/projects/${id}`}>
+          <a key={id} className="j-ref" href={projectHref(id)}>
             {project.title} <span aria-hidden="true">↗</span>
           </a>
         );

@@ -23,32 +23,11 @@
   /* Clear of the header above; the space below is the section space every section has. */
   padding-top: clamp(48px, 7vw, 112px);
 }
-.projects-intro h1, .project-detail h1 {
+.projects-intro h1 {
   max-width: 28ch;
   font-size: var(--fren-display);
   line-height: var(--fren-heading-leading);
   letter-spacing: var(--fren-heading-tracking);
-}
-.project-detail a:hover {
-  text-decoration: underline;
-  text-underline-offset: .15em;
-}
-.project-detail .project-return {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-block: clamp(16px, 3vw, 48px) 20px;
-  font-size: var(--fren-label);
-  color: var(--color-text-secondary);
-}
-.project-return a { display: flex; gap: 8px; align-items: center; min-height: 44px; }
-.project-detail .project-next { padding-block: clamp(40px, 6vw, 96px) var(--fren-section-space); }
-.project-next a { display: inline-block; font-size: var(--fren-heading); line-height: var(--fren-heading-leading); }
-.project-next a > span:first-child {
-  display: block;
-  margin-bottom: 8px;
-  font-size: var(--fren-label);
-  color: var(--color-text-secondary);
 }
 .projects-intro-heading { min-width: 0; }
 .projects-intro-copy .cta-link { margin-top: 24px; }
