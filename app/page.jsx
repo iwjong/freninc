@@ -1,31 +1,35 @@
 import SitePage from "../components/site-page";
+import StructuredData from "../components/structured-data";
 import { inProgress, projects } from "../content/projects";
 import { studioEmail } from "../lib/inquiry";
 import { readPage } from "../lib/read-page";
 import { renderHome } from "../lib/render-home";
-import { siteDescription, siteName, siteUrl } from "../lib/site";
+import { pageMetadata, siteDescription, siteName, siteUrl, studio } from "../lib/site";
 import "./home.css";
 
-export const metadata = {
-  title: `${siteName} | Experience design agency`,
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata({
+  path: "/",
+  title: `${siteName} | Experience design agency in Savannah, GA`,
+  description: siteDescription,
+  image: {
+    url: "/assets/projects/tcam-maritime/hero-desktop.jpg",
+    alt: "FREN’s maritime exhibition design for Telfair Children’s Art Museum.",
+  },
+});
 
 const homeStructuredData = {
-  "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${siteUrl}#organization`,
-      name: siteName,
+      ...studio,
       alternateName: "FREN",
-      url: siteUrl,
       description: siteDescription,
       email: studioEmail,
       address: {
         "@type": "PostalAddress",
+        streetAddress: "10230 Ford Ave, Suite 202",
         addressLocality: "Richmond Hill",
         addressRegion: "GA",
+        postalCode: "31324",
         addressCountry: "US",
       },
     },
@@ -34,7 +38,7 @@ const homeStructuredData = {
       name: siteName,
       alternateName: "FREN",
       url: siteUrl,
-      publisher: { "@id": `${siteUrl}#organization` },
+      publisher: { "@id": studio["@id"] },
     },
   ],
 };
@@ -47,10 +51,7 @@ export default async function Page() {
     .replace("<!-- home-category-progress -->", home.progressCategory);
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }}
-      />
+      <StructuredData data={homeStructuredData} />
       <SitePage html={html} />
     </>
   );

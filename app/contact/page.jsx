@@ -1,14 +1,15 @@
 import SitePage from "../../components/site-page";
 import { studioEmail } from "../../lib/inquiry";
 import { readPage } from "../../lib/read-page";
+import { pageMetadata } from "../../lib/site";
 import "../split-page.css";
 import "./contact.css";
 
-export const metadata = {
-  title: "Contact | FREN Inc.",
-  description: "Talk with FREN about a new project, design consulting or a creative collaboration.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact FREN Inc. | Start a design project",
+  description: "Talk with FREN’s Savannah studio about exhibition design, wayfinding or interactive media for your museum, hospital or public space.",
+});
 
 export default async function Page() {
   const formId = process.env.FREN_INQUIRY_FORM_ID?.trim() ?? "";

@@ -1,6 +1,8 @@
 import SitePage from "../../../components/site-page";
+import StructuredData from "../../../components/structured-data";
 import { readSiteFrame } from "../../../lib/read-page";
 import { galleries } from "../../../lib/process-journal-galleries";
+import { pageMetadata, studio } from "../../../lib/site";
 import Contents from "../../../components/journal/contents";
 import { Picture } from "../../../components/journal/figure";
 import { Gallery } from "../../../components/journal/gallery";
@@ -11,11 +13,28 @@ import "./journal.css";
 
 const title = "How a story becomes a place";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/about/process",
+  type: "article",
   title: `${title} | FREN Design Journal`,
   description:
     "Explore how FREN uses storytelling, lighting, wayfinding and interactive technology to design spaces. See sketches, prototypes and installations from our work.",
-  alternates: { canonical: "/about/process" },
+  image: {
+    url: "/assets/home/process.jpg",
+    width: 1216,
+    height: 860,
+    alt: "Design workshops, children’s drawings, projection tests and installations on site.",
+  },
+});
+
+const article = {
+  "@type": "Article",
+  headline: title,
+  description: metadata.description,
+  mainEntityOfPage: metadata.alternates.canonical,
+  image: metadata.openGraph.images[0].url,
+  author: studio,
+  publisher: studio,
 };
 
 export default async function Page() {
@@ -23,6 +42,7 @@ export default async function Page() {
   return (
     <SitePage frame={frame} activePath="/about">
       <article className="journal split-page container">
+        <StructuredData data={article} />
         <div className="split-layout">
           <div className="split-intro">
             <h1>{title}</h1>
