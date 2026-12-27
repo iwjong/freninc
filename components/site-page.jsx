@@ -59,6 +59,7 @@ export default function SitePage({ html, frame, activePath, children }) {
     }
 
     const carousels = [];
+    const mobile = window.matchMedia("(max-width: 639px)");
     const mouseNavigation = window.matchMedia("(hover: hover) and (pointer: fine)");
     const cardGalleries = ".about-team, .about-school-archive, .about-capabilities, .about-process, .focus-block, .category-list-block";
     const clickGalleries = `${cardGalleries}, .purpose-block`;
@@ -78,9 +79,6 @@ export default function SitePage({ html, frame, activePath, children }) {
     };
     let swiperModules;
     const initCarousel = async (element) => {
-      swiperModules ??= import("./carousel");
-      const { Swiper, A11y, Keyboard } = await swiperModules;
-      if (controller.signal.aborted || (element === purposeGallery && !purposeStacked.matches)) return;
       const hero = element.closest(".carousel-block");
       const purpose = element.closest(".purpose-block");
       const cardGallery = element.closest(cardGalleries);
@@ -88,8 +86,11 @@ export default function SitePage({ html, frame, activePath, children }) {
       const initialSlide = hero ? Math.floor(Math.random() * slideCount) : 0;
       if (hero) {
         const image = element.querySelectorAll(".swiper-slide")[initialSlide]?.querySelector("img");
-        if (image) { image.loading = "eager"; image.fetchPriority = "high"; }
+        if (image) { image.fetchPriority = "high"; image.loading = "eager"; }
       }
+      swiperModules ??= import("./carousel");
+      const { Swiper, A11y, Keyboard } = await swiperModules;
+      if (controller.signal.aborted || (element === purposeGallery && !purposeStacked.matches)) return;
       // Every gallery loops and none moves by itself. Two slides cannot loop, so those rewind.
       const canLoop = slideCount > 2;
       const swiper = new Swiper(element, {
@@ -103,8 +104,8 @@ export default function SitePage({ html, frame, activePath, children }) {
         breakpoints: purpose || cardGallery ? { 640: { spaceBetween: 24 } } : undefined,
         keyboard: { enabled: true, onlyInViewport: true },
         navigation: false,
-        // Images two slides either side of the view load ahead, so a swipe never arrives at an empty slide.
-        lazyPreloadPrevNext: 2,
+        // On phones, fetch only the next swipe in each direction.
+        lazyPreloadPrevNext: mobile.matches ? 1 : 2,
       });
       if (!hero) attachGalleryProgress(swiper);
       element.tabIndex = 0;
@@ -126,7 +127,7 @@ export default function SitePage({ html, frame, activePath, children }) {
         carouselObserver.unobserve(target);
         initCarousel(target).catch((error) => console.error("Unable to initialize gallery", error));
       }
-    }, { rootMargin: "400px" });
+    }, { rootMargin: mobile.matches ? "180px" : "400px" });
     // The purpose rows are a gallery only below 768px, where they would otherwise stack.
     // From there up they are a zigzag, so Swiper is removed again.
     const purposeGallery = page.querySelector(".purpose-block .swiper");

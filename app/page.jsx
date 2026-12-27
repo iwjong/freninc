@@ -47,8 +47,8 @@ export default async function Page() {
   const home = renderHome(projects, inProgress);
   const html = (await readPage("home"))
     .replace("<!-- home-hero -->", home.hero)
-    .replace("<!-- home-category-projects -->", home.projectsCategory)
-    .replace("<!-- home-category-progress -->", home.progressCategory);
+    .replaceAll("<!-- home-category-projects -->", home.projectsCategory)
+    .replaceAll("<!-- home-category-progress -->", home.progressCategory);
   return (
     <>
       <StructuredData data={homeStructuredData} />

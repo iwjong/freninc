@@ -146,6 +146,8 @@
   .projects-page .project-heading { gap: 12px; }
 }
 @media (max-width: 639px) {
+  /* Keep the sized frames in the layout, but skip their contents until the gallery is near. */
+  .project-images .swiper:not(.swiper-initialized) .media-image { content-visibility: auto; }
   .projects-intro-copy .cta-link { margin-top: 20px; }
   .projects-page .project-theme,
   :is(#fren-park, #telfair-childrens-art-museum, #telfair-impressionism) .project-description p { text-wrap: balance; }
