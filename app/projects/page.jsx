@@ -1,9 +1,9 @@
 import SitePage from "../../components/site-page";
 import StructuredData from "../../components/structured-data";
-import { inProgress, projects } from "../../content/projects";
+import { allProjects, inProgress, projects } from "../../content/projects";
 import { readPage } from "../../lib/read-page";
 import { renderProjects } from "../../lib/render-projects";
-import { pageMetadata, siteUrl, studio } from "../../lib/site";
+import { pageMetadata, projectStructuredData } from "../../lib/site";
 import "./projects.css";
 
 export const metadata = pageMetadata({
@@ -22,21 +22,11 @@ const portfolio = {
   "@type": "ItemList",
   name: "FREN experience design projects",
   url: metadata.alternates.canonical,
-  itemListElement: [...projects, ...inProgress].map((project, index) => {
-    const cover = project.media[0];
-    return {
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "CreativeWork",
-        name: project.title,
-        description: project.summary,
-        url: `${metadata.alternates.canonical}#${project.id}`,
-        image: new URL(typeof cover === "string" ? cover : cover.src, siteUrl).href,
-        creator: studio,
-      },
-    };
-  }),
+  itemListElement: allProjects.map((project, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: projectStructuredData(project),
+  })),
 };
 
 export default async function Page() {

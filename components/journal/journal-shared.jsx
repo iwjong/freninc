@@ -80,7 +80,7 @@ export function ProjectLinks({ ids }) {
         const project = projects.find((item) => item.id === id);
         if (!project) throw new Error(`Unknown project id: ${id}`);
         return (
-          <a key={id} className="j-ref" href={`/projects#${id}`}>
+          <a key={id} className="j-ref" href={`/projects/${id}`}>
             {project.title} <span aria-hidden="true">↗</span>
           </a>
         );
