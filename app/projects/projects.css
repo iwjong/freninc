@@ -29,7 +29,7 @@
   line-height: var(--fren-heading-leading);
   letter-spacing: var(--fren-heading-tracking);
 }
-.projects-page .project-title a:hover, .project-detail a:hover {
+.project-detail a:hover {
   text-decoration: underline;
   text-underline-offset: .15em;
 }
