@@ -408,6 +408,30 @@
     ],
     "ground": "white"
   },
+  "telfair-preview-wall": {
+    "src": "/assets/about/process/detail/fd-tcam-00-2.jpeg",
+    "width": 1440,
+    "height": 1080,
+    "ground": "plate"
+  },
+  "telfair-preview-stairs": {
+    "src": "/assets/about/process/detail/fd-tcam-00-3.jpeg",
+    "width": 1080,
+    "height": 1440,
+    "ground": "plate"
+  },
+  "telfair-preview-corridor": {
+    "src": "/assets/about/process/detail/fd-tcam-00-1.jpeg",
+    "width": 1440,
+    "height": 1080,
+    "ground": "plate"
+  },
+  "telfair-preview-interior": {
+    "src": "/assets/about/process/detail/fd-tcam-00-4.jpeg",
+    "width": 1080,
+    "height": 1440,
+    "ground": "plate"
+  },
   "telfair-brand-logo-grid": {
     "width": 2362,
     "height": 1812,

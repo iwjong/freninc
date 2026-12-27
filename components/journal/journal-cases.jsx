@@ -351,6 +351,15 @@ export function VisualIdentity() {
       </p>
       <Gallery n={F.telfairIdentity} data={galleries.telfairIdentity} />
 
+      <h3 id="telfair-preview">Turning a construction wall into an invitation</h3>
+      <p>
+        To promote the opening of the children’s museum, we designed teaser graphics for
+        the temporary construction walls outside the galleries. We paired oversized CAM
+        letters with messages like “Creativity is underway!” to catch the eye of passing
+        families and give them a reason to come back when the doors opened.
+      </p>
+      <Gallery n={F.telfairPreview} data={galleries.telfairPreview} />
+
       <h3 id="section-8.4">Testing graphics on a curved wall</h3>
       <p>
         On the floor plan, a line tells us where the wall curves. In the gallery, a grid of light shows

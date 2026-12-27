@@ -55,6 +55,7 @@ export const F = {
   telfairMaritime: 27,
   telfairCharacters: 28,
   uvaWayGuidelines: 29,
+  telfairPreview: 30,
 };
 
 for (const key of Object.keys(galleries)) {
